@@ -46,7 +46,7 @@ sources:
       Discovery of the modified Sturmian slopes for v7, v9, and v10, all Lean 4
       + Mathlib proofs (both finite lower-bound witness trees and all-periods
       rotation-engine upper bounds), and internal adversarial reviews were
-      produced by AI research agents built and directed by Tyler B. Hughes. The
+      produced by AI systems built and directed by Tyler B. Hughes. The
       periodic colouring words of v7 and v9 are those of x7 and x9 in Table 1 of
       Rampersad, Shallit, and Vandomme (arXiv:1801.05334), and v10 uses the
       delta = 5 instance of the x_{2*delta} colouring family of Dvorakova,
@@ -198,7 +198,7 @@ automation:
   spend_usd: "not tracked"
   notes: >-
     All proof discovery, Lean 4 formalization, finite witness trees, and
-    internal adversarial reviews were produced by AI research agents built and
+    internal adversarial reviews were produced by AI systems built and
     directed by Tyler B. Hughes. No human mathematician has yet refereed the
     proof.
 
