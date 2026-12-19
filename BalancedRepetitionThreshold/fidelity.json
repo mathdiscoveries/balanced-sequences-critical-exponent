@@ -1,0 +1,782 @@
+{
+  "schema_version": 2,
+  "target": "BalancedRepetitionThreshold",
+  "spec_module": "Challenge",
+  "sources_sha256": "fd1c3cadbe2a2846918d48d86668ca618763905328a3fbe7af4a88a2b8002764",
+  "scope": {
+    "axiom_reports": 200,
+    "specification_definitions": 31,
+    "compared_theorems": 27,
+    "supporting": 173,
+    "note": "axiom_reports counts the 200 explicitly listed standalone #print axioms queries in BalancedRepetitionThreshold/Verify.lean. It excludes Sanity.lean, definitions and compiler-generated auxiliaries such as *.eq_1. It is not a count of all public library declarations. The 173 other queries are separate from the 21 supporting ledger claims."
+  },
+  "external_hypotheses": [],
+  "discipline": "pure-math",
+  "claims": [
+    {
+      "claim_id": "thm_rtb7",
+      "informal_statement": "The infimum of the critical exponent over all balanced sequences w from ℕ to `Fin 7` equals 6/5; that is, `RTB 7 = 6/5`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.rtb_7_eq",
+      "lean_statement_sha256": "97244492b9312f5b5a2b50fe9a23e61da0bdfe9655760292213c91d4154002e5",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "thm_rtb9",
+      "informal_statement": "The infimum of the critical exponent over all balanced sequences w from ℕ to `Fin 9` equals 8/7; that is, `RTB 9 = 8/7`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.rtb_9_eq",
+      "lean_statement_sha256": "b310c21667bb8a903b4c5d464a957719e104f1be077da241b22e21bb17336162",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "thm_rtb10",
+      "informal_statement": "The infimum of the critical exponent over all balanced sequences w from ℕ to `Fin 10` equals 9/8; that is, `RTB 10 = 9/8`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.rtb_10_eq",
+      "lean_statement_sha256": "62bd6d57e3d14d1beb8cee69a98e4a9c8ba81f406b51b6613370cc2dee1080eb",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "cor_below7",
+      "informal_statement": "`RTB 7` is strictly less than 5/4 in the extended reals.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.rtb_7_lt_printed",
+      "lean_statement_sha256": "9b9b9cba5a82f5e629ae3dd880960c3e316fc4b1d1a6490a0da9c3713aa38bd2",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "cor_below9",
+      "informal_statement": "`RTB 9` is strictly less than 7/6 in the extended reals.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.rtb_9_lt_printed",
+      "lean_statement_sha256": "d6c0b44955e3fc85aab4eb4d275fb2fb0f6efef7dd7e7d865e82eccdcf0d7f23",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "cor_below10",
+      "informal_statement": "`RTB 10` is strictly less than 8/7 in the extended reals.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": true,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.rtb_10_lt_printed",
+      "lean_statement_sha256": "6f46b5ef5e7a98be7250b964e6075eae1057cfcf69a037e05b8f6219646f43ec",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "prop_strict7",
+      "informal_statement": "The infimum of the critical exponent over all balanced sequences w from ℕ to `Fin 7` that use all 7 letters equals 6/5; that is, `RTB_strict 7 = 6/5`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.rtb_strict_7_eq",
+      "lean_statement_sha256": "455aac24e272e3c7f2a83b6c00c9140d21653944facece62a67a21be6c087574",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "prop_strict9",
+      "informal_statement": "The infimum of the critical exponent over all balanced sequences w from ℕ to `Fin 9` that use all 9 letters equals 8/7; that is, `RTB_strict 9 = 8/7`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.rtb_strict_9_eq",
+      "lean_statement_sha256": "2eccfb6d2494a9eeb34117d4bc22784b3c8712eed23def48e15886d8f4171539",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "prop_strict10",
+      "informal_statement": "The infimum of the critical exponent over all balanced sequences w from ℕ to `Fin 10` that use all 10 letters equals 9/8; that is, `RTB_strict 10 = 9/8`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.rtb_strict_10_eq",
+      "lean_statement_sha256": "fbd600dddcf49bb2259da7a190679e676c782b4d22a6c7fe930647699ca929be",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "prop_lower7",
+      "informal_statement": "Every sequence w from ℕ to `Fin 7` with `IsBalanced w` satisfies 6/5 <= `critExp w`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.critExp_ge_7",
+      "lean_statement_sha256": "482f17d075b511f3fdb82fc3ed97bcc86523d1f93e817065c39590fb54d1c9f5",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BalancedRepetitionThresholdChallenge.critExp_ge_7_nonvacuous"
+    },
+    {
+      "claim_id": "prop_lower9",
+      "informal_statement": "Every sequence w from ℕ to `Fin 9` with `IsBalanced w` satisfies 8/7 <= `critExp w`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.critExp_ge_9",
+      "lean_statement_sha256": "3927a2b856b927603238d5e84212f580751c9b59d09219fda3ca5d1d1557e006",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BalancedRepetitionThresholdChallenge.critExp_ge_9_nonvacuous"
+    },
+    {
+      "claim_id": "prop_lower10",
+      "informal_statement": "Every sequence w from ℕ to `Fin 10` with `IsBalanced w` satisfies 9/8 <= `critExp w`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.critExp_ge_10",
+      "lean_statement_sha256": "44ca51fb2f9ab6a2398fac56e2b2cf8eccc06c0b73f6dbdc3b95f54ae5a0dccc",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BalancedRepetitionThresholdChallenge.critExp_ge_10_nonvacuous"
+    },
+    {
+      "claim_id": "lem_bal7",
+      "informal_statement": "`IsBalanced v7` holds.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.v7_isBalanced",
+      "lean_statement_sha256": "da3026fe5ff7ec6f22626cff6b18cf9172e1d9159ba857e1954579977b116283",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "lem_bal9",
+      "informal_statement": "`IsBalanced v9` holds.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.v9_isBalanced",
+      "lean_statement_sha256": "a9ac678e6e3823ca796d91bfc0ecfdb936b2af2496386ce89ef6803b8c9f3d0a",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "lem_bal10",
+      "informal_statement": "`IsBalanced v10` holds.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.v10_isBalanced",
+      "lean_statement_sha256": "5e2ae28355ff170e2e060112381632ad9165b1142bc675e2ee7460b2ae3ecf5b",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "all7",
+      "informal_statement": "`UsesAllLetters v7` holds: each of the letters 0, 1, ..., 6 occurs in v7.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.v7_usesAllLetters",
+      "lean_statement_sha256": "8f94c26a01bd2461061b774f8b148b18902b2732699bc80337e3b143476d298c",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "all9",
+      "informal_statement": "`UsesAllLetters v9` holds: each of the letters 0, 1, ..., 8 occurs in v9.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.v9_usesAllLetters",
+      "lean_statement_sha256": "844cc3d3b6a4299b224b05e088e668e3251a9928aeaa4d2e90fc8f757dc736e9",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "all10",
+      "informal_statement": "`UsesAllLetters v10` holds: each of the letters 0, 1, ..., 9 occurs in v10.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.v10_usesAllLetters",
+      "lean_statement_sha256": "208076c677e861aeaa976810f8724770d41eed87b4c017d01321db4cae1e803b",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "att7",
+      "informal_statement": "`HasPeriod v7 0 6 5` holds: the factor of v7 of length 6 starting at position 0 has period 5.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.v7_attains",
+      "lean_statement_sha256": "2f79aaf305a37e6f8b47bec0869927555727a3056a20933a254e41a5fac0e62f",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "att9",
+      "informal_statement": "`HasPeriod v9 0 8 7` holds: the factor of v9 of length 8 starting at position 0 has period 7.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.v9_attains",
+      "lean_statement_sha256": "086f721522e667cc3d4ed2a7dbda836a58b558b7ac11ab6f18b336a2277ec709",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "att10",
+      "informal_statement": "`HasPeriod v10 4 9 8` holds: the factor of v10 of length 9 starting at position 4 has period 8.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.v10_attains",
+      "lean_statement_sha256": "05fc4aa3cc33957489224ff790002d0f7eefaee38909b8689be941353da137d0",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "prop_wit7",
+      "informal_statement": "`critExp v7 = 6/5`, and 6/5 belongs to `minPeriodExponentSet v7`, so 6/5 = L/p for a factor of v7 of length L whose least period is p.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.v7_critExp_eq",
+      "lean_statement_sha256": "8117f0dc99fb2eab3ec4c95f5d6fb1caad77ad173feaaa040b49bae417270259",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "prop_wit9",
+      "informal_statement": "`critExp v9 = 8/7`, and 8/7 belongs to `minPeriodExponentSet v9`, so 8/7 = L/p for a factor of v9 of length L whose least period is p.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.v9_critExp_eq",
+      "lean_statement_sha256": "733b59ae366fd20b83b82794d787f645d8a2772338e66e5f0ab990ed562861c5",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "prop_wit10",
+      "informal_statement": "`critExp v10 = 9/8`, and 9/8 belongs to `minPeriodExponentSet v10`, so 9/8 = L/p for a factor of v10 of length L whose least period is p.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.v10_critExp_eq",
+      "lean_statement_sha256": "9ecdcec069ba82435b2ee2527d88777f243bfd59d5952c9c71b55551de0bc0ef",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "def_equiv",
+      "informal_statement": "For every natural number d and every sequence w from ℕ to `Fin d`, the supremum of `minPeriodExponentSet w` equals `critExp w`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.sSup_minPeriodExponentSet_eq_critExp",
+      "lean_statement_sha256": "5557110a53bce8826d1196c6f61e11ee5ccba376141f28333f712a04699f4885",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "BalancedRepetitionThresholdChallenge.sSup_minPeriodExponentSet_eq_critExp_nonvacuous"
+    },
+    {
+      "claim_id": "combined",
+      "informal_statement": "The following hold together. For 7 letters: `RTB 7 = 6/5`, `RTB_strict 7 = 6/5`, `RTB 7` < 5/4, `IsBalanced v7`, `UsesAllLetters v7`, `critExp v7 = 6/5`, and 6/5 belongs to `minPeriodExponentSet v7`. For 9 letters: `RTB 9 = 8/7`, `RTB_strict 9 = 8/7`, `RTB 9` < 7/6, `IsBalanced v9`, `UsesAllLetters v9`, `critExp v9 = 8/7`, and 8/7 belongs to `minPeriodExponentSet v9`. For 10 letters: `RTB 10 = 9/8`, `RTB_strict 10 = 9/8`, `RTB 10` < 8/7, `IsBalanced v10`, `UsesAllLetters v10`, `critExp v10 = 9/8`, and 9/8 belongs to `minPeriodExponentSet v10`.",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.rtb_7_9_10_main",
+      "lean_statement_sha256": "3d4be8ba621bc7ba8b68a8a744e3f4c18fd6dd20b24c7433dbc21608aa682d4e",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    },
+    {
+      "claim_id": "prop_recurrence",
+      "informal_statement": "For each d in {7, 9, 10}, the word v_d is not eventually periodic (`¬ IsEventuallyPeriodic v_d`) and is uniformly recurrent (`IsUniformlyRecurrent v_d`), and consequently the balanced repetition threshold restricted to recurrent balanced words equals `RTB d` (`RTB_recurrent d = RTB d`) and the threshold restricted to uniformly recurrent balanced words equals `RTB d` (`RTB_uniformlyRecurrent d = RTB d`).",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "is_main": false,
+      "lean_theorem": "BalancedRepetitionThresholdChallenge.prop_recurrence",
+      "lean_statement_sha256": "ddb87fe9a4b4c5a99ef86eccc65f437b29922be763231aa405110dd3d0d3f23d",
+      "witness_coverage": "inapplicable",
+      "nonvacuous_witness": null
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.HasPeriod",
+      "discipline": "pure-math",
+      "canonical_reference": "Positive factor period p at most the length L",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The overlap test uses k+p < L. It allows p=L for L>0 and excludes L=0. No divisibility condition enters."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.IsBalanced",
+      "discipline": "pure-math",
+      "canonical_reference": "Letterwise 1-balance of equal-length factors",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "All letters and all L,i,j are quantified. Absolute differences are computed in ℤ and compared with 1. Absent letters contribute zero."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.IsEventuallyPeriodic",
+      "discipline": "pure-math",
+      "canonical_reference": "Eventual periodicity of a one-sided word",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "A single positive p and a single onset N precede the quantifier over n ≥ N. This includes N=0."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.IsMinPeriod",
+      "discipline": "pure-math",
+      "canonical_reference": "Least positive period of a nonempty factor",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Membership among periods is required before comparison with every competing period of the same factor."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.IsRecurrent",
+      "discipline": "pure-math",
+      "canonical_reference": "Infinite occurrence of every finite factor",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "A later start j>i is required for every occurrence. Iteration gives unbounded starts and overlap is allowed."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.IsUniformlyRecurrent",
+      "discipline": "pure-math",
+      "canonical_reference": "Bounded gaps between occurrences of each factor",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The bound is chosen for i,L before m. Starts lie in [m,m+B], equivalent to containment in a block of length B+L. Taking m=i+1 gives recurrence."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.RTB",
+      "discipline": "pure-math",
+      "canonical_reference": "Infimum of critical exponents of balanced words over Fin d",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Only 1-balance is required. Words may omit letters, be periodic or fail recurrence."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.RTB_recurrent",
+      "discipline": "pure-math",
+      "canonical_reference": "Infimum over recurrent balanced words",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The only conditions on the word are IsBalanced and IsRecurrent. The value being minimized remains critExp."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.RTB_strict",
+      "discipline": "pure-math",
+      "canonical_reference": "All-letters balanced repetition threshold",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The defining class conjoins balance with UsesAllLetters exactly as in the all-letters claim. There is no extra frequency condition."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.RTB_uniformlyRecurrent",
+      "discipline": "pure-math",
+      "canonical_reference": "Infimum over uniformly recurrent balanced words",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "IsUniformlyRecurrent and IsBalanced are imposed together. Alphabet coverage and aperiodicity are independent of this definition."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.UsesAllLetters",
+      "discipline": "pure-math",
+      "canonical_reference": "Surjectivity of a word onto its alphabet",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Each a in Fin d has its own occurrence index. One occurrence suffices."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.colour",
+      "discipline": "pure-math",
+      "canonical_reference": "Separate zero-based occurrence colouring of two letters",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The true branch reads y at countTrue and the false branch reads the second stream at countFalse. Neither count includes the current symbol."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.countFalse",
+      "discipline": "pure-math",
+      "canonical_reference": "Rank of false entries before n",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The filter selects exactly false positions from 0 through n exclusive. At n=0 the set is empty."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.countTrue",
+      "discipline": "pure-math",
+      "canonical_reference": "Rank of true entries before n",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Finset.range n excludes n. The filter selects exactly the true positions and the cardinality starts at zero."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.critExp",
+      "discipline": "pure-math",
+      "canonical_reference": "Critical exponent as an extended-real supremum",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "All periods contribute. The theorem sSup_minPeriodExponentSet_eq_critExp identifies this supremum with the least-period convention even for unbounded exponents."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.exponentSet",
+      "discipline": "pure-math",
+      "canonical_reference": "Real length-to-period ratios over all factor occurrences",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Every i,L,p satisfying HasPeriod contributes its real quotient embedded in EReal. Multiple periods of the same factor are allowed."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.factor",
+      "discipline": "pure-math",
+      "canonical_reference": "Contiguous factor w[i,i+L) of a one-sided word",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "Mapping offsets in List.range L preserves order and multiplicities, including the empty list at L = 0. The alphabet can be any type."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.minPeriodExponentSet",
+      "discipline": "pure-math",
+      "canonical_reference": "Factor exponents using least periods",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The ratio uses precisely the same occurrence and period as IsMinPeriod. No upper bound on lengths occurs."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.sturmian",
+      "discipline": "pure-math",
+      "canonical_reference": "Shifted lower mechanical coding by successive floor differences",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The Boolean test on integer floors uses n+2 and n+1 in that order for every real slope. Sturmian and rare-letter terminology applies here to the three irrational slopes in (0,1/2). The formula alone makes no such assertion for arbitrary slopes."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.v10",
+      "discipline": "pure-math",
+      "canonical_reference": "Explicit 10-letter coloured mechanical word",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "At slope α10 the true stream is y10 and the false stream is y'10, both in Fin 10. The initial false symbol takes index 0 and gives 5, as in sanity_v10_pos."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.v7",
+      "discipline": "pure-math",
+      "canonical_reference": "Explicit 7-letter coloured mechanical word",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "At slope α7 the true stream is y7 and the false stream is y'7, both in Fin 7. The initial false symbol takes index 0 and gives 0, as in sanity_v7_pos."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.v9",
+      "discipline": "pure-math",
+      "canonical_reference": "Explicit 9-letter coloured mechanical word",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "At slope α9 the true stream is y9 and the false stream is y'9, both in Fin 9. The initial false symbol takes index 0 and gives 2, as in sanity_v9_pos."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.y'10",
+      "discipline": "pure-math",
+      "canonical_reference": "Periodic false stream for the 10-letter construction",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "In order of residues modulo 5 the outputs are [5, 6, 7, 8, 9]. Each numeral already lies in Fin 10."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.y'7",
+      "discipline": "pure-math",
+      "canonical_reference": "Periodic false stream for the 7-letter construction",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "In order of residues modulo 12 the outputs are [0, 1, 2, 3, 0, 4, 2, 1, 0, 3, 2, 4]. Each numeral already lies in Fin 7."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.y'9",
+      "discipline": "pure-math",
+      "canonical_reference": "Periodic false stream for the 9-letter construction",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "In order of residues modulo 24 the outputs are [2, 5, 3, 6, 4, 7, 2, 8, 3, 5, 4, 6, 2, 7, 3, 8, 4, 5, 2, 6, 3, 7, 4, 8]. Each numeral already lies in Fin 9."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.y10",
+      "discipline": "pure-math",
+      "canonical_reference": "Periodic true stream for the 10-letter construction",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "In order of residues modulo 5 the outputs are [0, 1, 2, 3, 4]. Each numeral already lies in Fin 10."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.y7",
+      "discipline": "pure-math",
+      "canonical_reference": "Periodic true stream for the 7-letter construction",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "In order of residues modulo 2 the outputs are [5, 6]. Each numeral already lies in Fin 7."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.y9",
+      "discipline": "pure-math",
+      "canonical_reference": "Periodic true stream for the 9-letter construction",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "In order of residues modulo 2 the outputs are [0, 1]. Each numeral already lies in Fin 9."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.α10",
+      "discipline": "pure-math",
+      "canonical_reference": "Explicit mechanical slope (7 + √5) / 22",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The expression is real throughout. sanity_α10_pos puts it strictly between 2/5 and 1/2. The library type of α10_irrational excludes u·α10=v for integers u≠0 and v."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.α7",
+      "discipline": "pure-math",
+      "canonical_reference": "Explicit mechanical slope (11 - √10) / 37",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The expression is real throughout. sanity_α7_pos puts it strictly between 1/5 and 1/4. The library type of α7_irrational excludes u·α7=v for integers u≠0 and v."
+    },
+    {
+      "decl": "BalancedRepetitionThresholdChallenge.α9",
+      "discipline": "pure-math",
+      "canonical_reference": "Explicit mechanical slope (41 - 2 * √2) / 239",
+      "restrictions": [],
+      "stated_in": [],
+      "fidelity": "exact",
+      "notes": "The expression is real throughout. sanity_α9_pos puts it strictly between 3/20 and 1/6. The library type of α9_irrational excludes u·α9=v for integers u≠0 and v."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.IsBalanced",
+      "kind": "nat_truncating_sub",
+      "justification": "List.count returns ℕ, but both arguments of subtraction have explicit casts to ℤ. Absolute value is taken after signed subtraction, so a negative difference keeps its full magnitude."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.RTB",
+      "kind": "junk_value_api",
+      "justification": "For d>0 a constant word is balanced because equal-length factors coincide. At 7, 9 and 10 the corresponding v7, v9 and v10 also give finite values by their balance and critExp equalities. Every critExp is at least 1 by the length-one period, bounding the infimum set below. At d=0 a word would give w 0 : Fin 0, so the empty EReal infimum is ⊤ by design."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.RTB_recurrent",
+      "kind": "junk_value_api",
+      "justification": "For d>0 a constant word is balanced and repeats each factor at i+1. At 7, 9 and 10 the uniformly recurrent balanced witnesses from prop_recurrence and the balance theorems give finite members by their critExp equalities. Choose m=i+1 for a later occurrence. Every critExp is at least 1 by the length-one period, bounding the infimum set below. At d=0 a word would give w 0 : Fin 0, so the empty EReal infimum is ⊤ by design."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.RTB_strict",
+      "kind": "junk_value_api",
+      "justification": "For d>0 cycling through Fin d uses every letter and is balanced since each full cycle contributes one per letter and the remainder contributes at most one. At 7, 9 and 10 the v7, v9 and v10 balance, usage and critExp theorems give finite members. Every critExp is at least 1 by the length-one period, bounding the infimum set below. At d=0 a word would give w 0 : Fin 0, so the empty EReal infimum is ⊤ by design."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.RTB_uniformlyRecurrent",
+      "kind": "junk_value_api",
+      "justification": "For d>0 a constant word is balanced and has B=0 with j=m. For 7, 9 and 10, prop_recurrence supplies uniform recurrence of v7, v9 and v10, whose balance and critExp theorems give finite members. Every critExp is at least 1 by the length-one period, bounding the infimum set below. At d=0 a word would give w 0 : Fin 0, so the empty EReal infimum is ⊤ by design."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.critExp",
+      "kind": "junk_value_api",
+      "justification": "For any w, i=0 and L=p=1 satisfy HasPeriod because k+1<1 is impossible. Thus 1 belongs to exponentSet w. EReal bounds the set above by ⊤ and gives supremum ⊤ for unbounded real ratios, as intended."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.critExp_ge_10",
+      "kind": "division_operator",
+      "justification": "The lower bound on critExp w for balanced w over Fin 10 uses (9 : ℝ) / (8 : ℝ). The denominator 8 is strictly positive and only the real quotient is coerced to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.critExp_ge_7",
+      "kind": "division_operator",
+      "justification": "The lower bound on critExp w for balanced w over Fin 7 uses (6 : ℝ) / (5 : ℝ). The denominator 5 is strictly positive and only the real quotient is coerced to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.critExp_ge_9",
+      "kind": "division_operator",
+      "justification": "The lower bound on critExp w for balanced w over Fin 9 uses (8 : ℝ) / (7 : ℝ). The denominator 7 is strictly positive and only the real quotient is coerced to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.exponentSet",
+      "kind": "division_operator",
+      "justification": "HasPeriod w i L p supplies 0 < p and p ≤ L. Thus (p : ℝ) is positive and (L : ℝ) / (p : ℝ) is finite and at least 1 before coercion to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.minPeriodExponentSet",
+      "kind": "division_operator",
+      "justification": "The first conjunct of IsMinPeriod is HasPeriod for this same p. It forces 0 < p ≤ L, hence a nonzero real denominator. Both casts precede real division and the quotient enters EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_10_eq",
+      "kind": "division_operator",
+      "justification": "The right side of the RTB 10 equality uses (9 : ℝ) / (8 : ℝ). The denominator 8 is strictly positive and only the real quotient is coerced to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_10_lt_printed",
+      "kind": "division_operator",
+      "justification": "The strict upper comparison for RTB 10 embeds (8 : ℝ) / (7 : ℝ) into EReal. Its real denominator 7 is positive, so the bound is a finite real fraction."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_7_9_10_main",
+      "kind": "division_operator",
+      "justification": "In each block the two threshold equalities, witness equality and membership use the same real quotient, respectively 6/5, 8/7 and 9/8. The three strict comparisons use 5/4, 7/6 and 8/7. All 15 occurrences have positive real denominators and are cast to EReal after division."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_7_eq",
+      "kind": "division_operator",
+      "justification": "The right side of the RTB 7 equality uses (6 : ℝ) / (5 : ℝ). The denominator 5 is strictly positive and only the real quotient is coerced to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_7_lt_printed",
+      "kind": "division_operator",
+      "justification": "The strict upper comparison for RTB 7 embeds (5 : ℝ) / (4 : ℝ) into EReal. Its real denominator 4 is positive, so the bound is a finite real fraction."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_9_eq",
+      "kind": "division_operator",
+      "justification": "The right side of the RTB 9 equality uses (8 : ℝ) / (7 : ℝ). The denominator 7 is strictly positive and only the real quotient is coerced to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_9_lt_printed",
+      "kind": "division_operator",
+      "justification": "The strict upper comparison for RTB 9 embeds (7 : ℝ) / (6 : ℝ) into EReal. Its real denominator 6 is positive, so the bound is a finite real fraction."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_strict_10_eq",
+      "kind": "division_operator",
+      "justification": "The all-letters value for RTB_strict 10 uses (9 : ℝ) / (8 : ℝ). The denominator 8 is strictly positive and only the real quotient is coerced to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_strict_7_eq",
+      "kind": "division_operator",
+      "justification": "The all-letters value for RTB_strict 7 uses (6 : ℝ) / (5 : ℝ). The denominator 5 is strictly positive and only the real quotient is coerced to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_strict_9_eq",
+      "kind": "division_operator",
+      "justification": "The all-letters value for RTB_strict 9 uses (8 : ℝ) / (7 : ℝ). The denominator 7 is strictly positive and only the real quotient is coerced to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.sSup_minPeriodExponentSet_eq_critExp",
+      "kind": "junk_value_api",
+      "justification": "For the given w, the length-one prefix has period 1 and every competing period is positive. Thus 1 belongs to minPeriodExponentSet w and to exponentSet w. Both sets are bounded above by ⊤ in EReal. No finite upper bound is assumed. At d=0 there is no w."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.v10_critExp_eq",
+      "kind": "division_operator",
+      "justification": "The common value in the critExp v10 equality and the minPeriodExponentSet v10 membership uses (9 : ℝ) / (8 : ℝ). The denominator 8 is strictly positive and only the real quotient is coerced to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.v7_critExp_eq",
+      "kind": "division_operator",
+      "justification": "The common value in the critExp v7 equality and the minPeriodExponentSet v7 membership uses (6 : ℝ) / (5 : ℝ). The denominator 5 is strictly positive and only the real quotient is coerced to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.v9_critExp_eq",
+      "kind": "division_operator",
+      "justification": "The common value in the critExp v9 equality and the minPeriodExponentSet v9 membership uses (8 : ℝ) / (7 : ℝ). The denominator 7 is strictly positive and only the real quotient is coerced to EReal."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.y'10",
+      "kind": "modulo_operator",
+      "justification": "HMod.hMod on ℕ has positive modulus 5. Nat.mod_lt bounds k % 5 below 5. The explicit cases cover 0 through 3, leaving only 4 for the wildcard, which returns 9. All outputs lie between 5 and 9 in Fin 10."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.y'7",
+      "kind": "modulo_operator",
+      "justification": "HMod.hMod on ℕ has positive modulus 12. Nat.mod_lt bounds k % 12 below 12. The explicit cases cover 0 through 10, leaving only 11 for the wildcard, which returns 4. All outputs lie between 0 and 4 in Fin 7."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.y'9",
+      "kind": "modulo_operator",
+      "justification": "HMod.hMod on ℕ has positive modulus 24. Nat.mod_lt bounds k % 24 below 24. The explicit cases cover 0 through 22, leaving only 23 for the wildcard, which returns 8. All outputs lie between 2 and 8 in Fin 9."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.y10",
+      "kind": "modulo_operator",
+      "justification": "HMod.hMod on ℕ has positive modulus 5. Nat.mod_lt bounds k % 5 below 5. The explicit cases cover 0 through 3, leaving only 4 for the wildcard, which returns 4. All outputs lie between 0 and 4 in Fin 10."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.y7",
+      "kind": "modulo_operator",
+      "justification": "HMod.hMod on ℕ has positive modulus 2. Nat.mod_lt bounds k % 2 below 2. The explicit cases cover 0 through 0, leaving only 1 for the wildcard, which returns 6. All outputs lie between 5 and 6 in Fin 7."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.y9",
+      "kind": "modulo_operator",
+      "justification": "HMod.hMod on ℕ has positive modulus 2. Nat.mod_lt bounds k % 2 below 2. The explicit cases cover 0 through 0, leaving only 1 for the wildcard, which returns 1. All outputs lie between 0 and 1 in Fin 9."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.α10",
+      "kind": "division_operator",
+      "justification": "The numerator 7 + √5 has type ℝ. HDiv.hDiv divides by (22 : ℝ), a strictly positive numeral. The whole numerator is divided and the result stays in ℝ."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.α10",
+      "kind": "junk_value_api",
+      "justification": "The argument of Real.sqrt in 7 + √5 is (5 : ℝ) > 0. Real.sq_sqrt applies with this nonnegativity proof in sanity_α10_pos, and Real.sqrt_nonneg selects the nonnegative root."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.α7",
+      "kind": "division_operator",
+      "justification": "The numerator 11 - √10 has type ℝ. HDiv.hDiv divides by (37 : ℝ), a strictly positive numeral. The whole numerator is divided and the result stays in ℝ."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.α7",
+      "kind": "junk_value_api",
+      "justification": "The argument of Real.sqrt in 11 - √10 is (10 : ℝ) > 0. Real.sq_sqrt applies with this nonnegativity proof in sanity_α7_pos, and Real.sqrt_nonneg selects the nonnegative root."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.α9",
+      "kind": "division_operator",
+      "justification": "The numerator 41 - 2 * √2 has type ℝ. HDiv.hDiv divides by (239 : ℝ), a strictly positive numeral. The whole numerator is divided and the result stays in ℝ."
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.α9",
+      "kind": "junk_value_api",
+      "justification": "The argument of Real.sqrt in 41 - 2 * √2 is (2 : ℝ) > 0. Real.sq_sqrt applies with this nonnegativity proof in sanity_α9_pos, and Real.sqrt_nonneg selects the nonnegative root."
+    }
+  ]
+}

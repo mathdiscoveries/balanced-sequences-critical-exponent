@@ -11,10 +11,10 @@ refuting three of the six values $(d - 2)/(d - 3)$ listed as established for $5 
 across papers from 2018 to 2023. The cases $d = 5, 6, 8$ and $d \ge 11$ are not addressed.
 
 **Verification Scope (Full Lean 4 Kernel Coverage):** Main results in the companion paper:
-6 of 6 in Lean 4 (100%) · 12 of 12 abstract claims in Lean 4 (100%) · 18 of 18 paper claims
-in Lean 4 (100%) · 0 by external certificate · 0 by written proof. Within
-`BalancedRepetitionThreshold`, 11 of 13 `.lean` files import Mathlib. All 26 compared theorems
-in `Solution.lean` and all 193 public theorems in `BalancedRepetitionThreshold` build with zero
+6 of 6 in Lean 4 (100%) · 15 of 15 abstract claims in Lean 4 (100%) · 0 by external
+certificate · 0 by written proof. Within
+`BalancedRepetitionThreshold`, 13 of 14 `.lean` files import Mathlib (all but `Verify.lean`). All 27 compared theorems
+in `Solution.lean` and the 200 explicitly listed theorems in `BalancedRepetitionThreshold/Verify.lean` (excluding `Sanity.lean`) build with zero
 `sorry`, zero `native_decide`, and Lean's standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`) only.
 
@@ -50,9 +50,13 @@ in `Solution.lean` and all 193 public theorems in `BalancedRepetitionThreshold` 
      Dvořáková, Pelantová, Opočenská, and Shur, `arXiv:2112.02854`, Theorem 19), attaining
      $E(v_{10}) = 9/8$ at index $4$ with length $9$ and period $8$.
 6. **Definition equivalence & combined bundle** (`sSup_minPeriodExponentSet_eq_critExp`,
-   `r22_1_1_main`): proves that minimal-period and any-period critical exponent definitions
+   `rtb_7_9_10_main`): proves that minimal-period and any-period critical exponent definitions
    coincide for every infinite sequence, and bundles all exact values, refutations, and
    witnesses into one headline theorem.
+7. **Aperiodicity and uniform recurrence** (`prop_recurrence`, Proposition 19): each of
+   $v_7$, $v_9$, $v_{10}$ is not eventually periodic and is uniformly recurrent, so the
+   thresholds restricted to recurrent and to uniformly recurrent balanced words both equal
+   $\mathrm{RTB}(d)$ for $d \in \{7, 9, 10\}$.
 
 Companion working paper and verification archives live at
 https://mathdiscoveries.org/results/balanced-sequences-critical-exponent.
@@ -66,16 +70,19 @@ lake env lean BalancedRepetitionThreshold/Verify.lean
 
 ## Disclosure & License
 
-Generated and checked by AI systems built and directed by **Tyler B. Hughes**. No
+Generated and checked by AI systems. No
 human mathematician has yet refereed the proof. Licensed under Apache-2.0.
 
 ## Prior Work and Antecedents
 
-- **Narad Rampersad, Jeffrey Shallit, Élise Vandomme**, *"Critical exponents of infinite balanced words"* ([arXiv:1801.05334](https://arxiv.org/abs/1801.05334)) — Read in full (arXiv:1801.05334v1). Defines balanced words and critical exponents, constructs the colourings x_k for 3 <= k <= 10 (Table 1, whose periodic colourings for x_7 and x_9 are reused in v_7 and v_9 with modified Sturmian slopes), and reports computer backtracking searches suggesting RTB(k) = (k - 2)/(k - 3) for 5 <= k <= 9.
-- **Aseem R. Baranwal, Jeffrey Shallit**, *"Critical exponent of infinite balanced words via the Pell number system"* ([arXiv:1902.00503](https://arxiv.org/abs/1902.00503)) — Abstract, opening of Section 3, and Section 4 read; rest unread [to check]. Establishes E(x_5) = 3/2 and reports the five longest 5-letter balanced words of critical exponent < 3/2 (length 44), used as an external calibration check in the companion paper.
-- **Francesco Dolce, Ľubomíra Dvořáková, Edita Pelantová**, *"On balanced sequences and their critical exponent"* ([arXiv:2108.07503](https://arxiv.org/abs/2108.07503)) — Abstract, introduction, Section 10, and opening of appendix read; method sections unread [to check]. Computes E(x_9) = 7/6 and E(x_10) = 8/7 and cites the lower bound E(v) >= 7/6 for 9-letter balanced sequences.
-- **Ľubomíra Dvořáková, Edita Pelantová, Daniela Opočenská, Arseny M. Shur**, *"On minimal critical exponent of balanced sequences"* ([arXiv:2112.02854](https://arxiv.org/abs/2112.02854)) — Read in full (arXiv:2112.02854v1). Abstract lists RTB(d) = (d - 2)/(d - 3) as known for d in {5, 6, 7, 8, 9, 10}; Theorem 13 and footnote 3 note the general lower bound E(v) >= (d - 1)/(d - 2); Theorem 19 introduces the x_{2*delta} colouring family for delta >= 7 whose delta = 5 instance gives our 10-letter witness v_10.
-- **Ľubomíra Dvořáková, Daniela Opočenská, Edita Pelantová**, *"Asymptotic repetitive threshold of balanced sequences"* ([arXiv:2208.00366](https://arxiv.org/abs/2208.00366)) — Abstract and introduction read; body unread [to check]. Lists RTB(d) = 1 + 1/(d - 3) for 5 <= d <= 10 as known.
-- **Ľubomíra Dvořáková, Edita Pelantová**, *"An upper bound on asymptotic repetitive threshold of balanced sequences via colouring of the Fibonacci sequence"* ([arXiv:2211.11877](https://arxiv.org/abs/2211.11877)) — Abstract read; body unread [to check]. Notes that the balanced repetition threshold is known to be at least 1 + 1/(d - 2) for each d >= 3.
-- **Ľubomíra Dvořáková, Edita Pelantová**, *"The repetition threshold of episturmian sequences"* ([arXiv:2309.00988](https://arxiv.org/abs/2309.00988)) — Abstract and introduction read; body unread [to check]. Repeats the list RT(C_d) = 1 + 1/(d - 3) for 5 <= d <= 10 for the class of balanced sequences.
-- **Pascal Hubert**, *"Suites équilibrées"* ([arXiv:1801.05334](https://arxiv.org/abs/1801.05334), [arXiv:2112.02854](https://arxiv.org/abs/2112.02854)) — Unread [to check]. Cited only as the historical origin (per arXiv:1801.05334 and arXiv:2112.02854) of characterizing aperiodic balanced words as colourings of Sturmian words by constant-gap words; our Lean proofs do not depend on Hubert's characterization.
+- **Narad Rampersad, Jeffrey Shallit, and Élise Vandomme** (2018), *"Critical exponents of infinite balanced words"* (`https://arxiv.org/abs/1801.05334`) — Read in full (arXiv:1801.05334v1). Defines balanced words and critical exponents, constructs the colourings x_k for 3 <= k <= 10 (Table 1, whose periodic colourings for x_7 and x_9 are reused in v_7 and v_9 with modified Sturmian slopes), and reports computer backtracking searches suggesting RTB(k) = (k - 2)/(k - 3) for 5 <= k <= 9.
+- **Aseem R. Baranwal and Jeffrey Shallit**, *"Critical exponent of infinite balanced words via the Pell number system"* (`https://arxiv.org/abs/1902.00503`) — Read in full (arXiv:1902.00503v3). Establishes E(x_5) = 3/2 (Section 3) and reports the five longest 5-letter balanced words of critical exponent < 3/2 (length 44, Section 4), used as an external calibration check in the companion paper.
+- **Aseem R. Baranwal** (2020), *"Decision algorithms for Ostrowski-automatic sequences"* (Master's thesis, University of Waterloo, `https://hdl.handle.net/10012/15845`) — Read in full. Primary proof of E(x_k) = (k - 2)/(k - 3) for 5 <= k <= 8 using Ostrowski addition automata in Walnut (Section 4.1.3, pp. 25–27, Table 4.2) and explicit realizing factor x_7[2..6] = 03140 of exponent 5/4 (p. 26).
+- **Francesco Dolce, Ľubomíra Dvořáková, and Edita Pelantová**, *"On balanced sequences and their critical exponent"* (`https://arxiv.org/abs/2108.07503`) — Read in full (arXiv:2108.07503v2). Computes E(x_9) = 7/6 and E(x_10) = 8/7 (Section 10, Table 3, and Appendix) and cites the lower bound E(v) >= 7/6 for 9-letter balanced sequences.
+- **Ľubomíra Dvořáková, Edita Pelantová, Daniela Opočenská, and Arseny M. Shur** (2021), *"On minimal critical exponent of balanced sequences"* (`https://arxiv.org/abs/2112.02854`) — Read in full (arXiv:2112.02854v1). Abstract lists RTB(d) = (d - 2)/(d - 3) as known for d in {5, 6, 7, 8, 9, 10}; Theorem 13 and footnote 3 note the general lower bound E(v) >= (d - 1)/(d - 2); Theorem 19 introduces the x_{2*delta} colouring family for delta >= 7 whose delta = 5 instance gives our 10-letter witness v_10.
+- **Ľubomíra Dvořáková, Daniela Opočenská, and Edita Pelantová**, *"Asymptotic repetitive threshold of balanced sequences"* (`https://arxiv.org/abs/2208.00366`) — Read in full (arXiv:2208.00366v1). Introduction lists RTB(d) = 1 + 1/(d - 3) for 5 <= d <= 10 as known.
+- **Ľubomíra Dvořáková and Edita Pelantová**, *"An upper bound on asymptotic repetitive threshold of balanced sequences via colouring of the Fibonacci sequence"* (`https://arxiv.org/abs/2211.11877`) — Read in full (arXiv:2211.11877v1). Abstract and introduction note that the balanced repetition threshold is known to be at least 1 + 1/(d - 2) for each d >= 3.
+- **Ľubomíra Dvořáková and Edita Pelantová**, *"The repetition threshold of episturmian sequences"* (`https://arxiv.org/abs/2309.00988`) — Read in full (arXiv:2309.00988v1). Introduction repeats the list RT(C_d) = 1 + 1/(d - 3) for 5 <= d <= 10 for the class of balanced sequences.
+- **Pascal Hubert**, *"Suites équilibrées"* (`https://doi.org/10.1016/S0304-3975(98)00202-3`) — Bibliographic metadata verified against Crossref and zbMATH; the publisher PDF returned HTTP 403 and the primary text was not accessed. Cited strictly for background attribution via full-text Rampersad, Shallit, and Vandomme (arXiv:1801.05334) and Dvorakova, Pelantova, Opocenska, and Shur (arXiv:2112.02854) for the characterization of recurrent aperiodic balanced sequences as constant-gap colourings of Sturmian words. No proof in this package uses that characterization; only the direct 1-balance direction is proved.
+
+Note: Checksums printed in the paper or companion dossier identify the audited source files as of that document's build. `READER_CHECKSUMS.json` maps each shipped file whose bytes differ from those digests to the copy supplied here: `reader_sha256` is the digest of the shipped file in this repository, `source_sha256` is the pre-export source digest before reader-copy edits, and `dossier_sha256` records the pre-edit dossier digest for Lean files whose comments changed after the dossier was built while their Lean code stayed identical. Verification receipts and fidelity manifests (`receipt.json`, `fidelity.json`) are reissued on recertification and do not carry `dossier_sha256` entries in `READER_CHECKSUMS.json` (and appear there only when reader-copy sanitization modifies them), so their digests can differ from the printed ones.

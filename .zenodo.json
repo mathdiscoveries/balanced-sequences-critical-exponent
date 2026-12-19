@@ -6,7 +6,7 @@
     }
   ],
   "title": "Balanced-Sequence Repetition Threshold Refutation: Exact RTB(7) = 6/5, RTB(9) = 8/7, and RTB(10) = 9/8",
-  "description": "Unconditional Lean 4 (v4.35.0) + Mathlib formalization establishing exact values of the balanced-sequence repetition threshold RTB(7) = RTB*(7) = 6/5 < 5/4, RTB(9) = RTB*(9) = 8/7 < 7/6, and RTB(10) = RTB*(10) = 9/8 < 8/7, refuting three of the six values (d-2)/(d-3) listed as established for 5 <= d <= 10 in papers from 2018 to 2023. All 26 compared theorems (193 public declarations in BalancedRepetitionThreshold; 11 of 13 files import Mathlib) compile with zero sorry, zero native_decide, and Lean's standard axioms only. Companion paper coverage: 6 of 6 main results in Lean 4 (100%) · 12 of 12 abstract claims in Lean 4 (100%) · 18 of 18 paper claims in Lean 4 (100%). The cases d = 5, 6, 8, and d >= 11 are not addressed. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
+  "description": "Unconditional Lean 4 (v4.35.0) + Mathlib formalization establishing exact values of the balanced-sequence repetition threshold RTB(7) = RTB*(7) = 6/5 < 5/4, RTB(9) = RTB*(9) = 8/7 < 7/6, and RTB(10) = RTB*(10) = 9/8 < 8/7, refuting three of the six values (d-2)/(d-3) listed as established for 5 <= d <= 10 in papers from 2018 to 2023. All 27 compared theorems (200 explicitly listed public theorems and lemmas in BalancedRepetitionThreshold; 13 of 14 files import Mathlib) compile in Solution.lean and the audited library with zero sorry, zero native_decide, and Lean's standard axioms only. Companion paper coverage: 6 of 6 main results in Lean 4 (100%) · 15 of 15 abstract claims in Lean 4 (100%). The cases d = 5, 6, 8, and d >= 11 are not addressed. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -66,7 +66,12 @@
       "identifier": "https://arxiv.org/abs/2309.00988",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0304-3975(98)00202-3",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Unrefereed. Generated and checked by AI systems."
 }

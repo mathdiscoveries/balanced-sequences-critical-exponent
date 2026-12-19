@@ -1,9 +1,24 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import BalancedRepetitionThreshold.Sturmian
 public import Mathlib.NumberTheory.Real.Irrational
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Change
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Irrational
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Relation.Symm
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Simproc.FinsetInterval
 
 /-!
 # Unified Circle-Rotation, Three-Gap, Continued-Fraction, and Small-Period Engine

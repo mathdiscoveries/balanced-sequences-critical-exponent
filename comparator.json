@@ -27,7 +27,8 @@
     "BalancedRepetitionThresholdChallenge.v9_critExp_eq",
     "BalancedRepetitionThresholdChallenge.v10_critExp_eq",
     "BalancedRepetitionThresholdChallenge.sSup_minPeriodExponentSet_eq_critExp",
-    "BalancedRepetitionThresholdChallenge.r22_1_1_main"
+    "BalancedRepetitionThresholdChallenge.rtb_7_9_10_main",
+    "BalancedRepetitionThresholdChallenge.prop_recurrence"
   ],
   "definition_names": [],
   "permitted_axioms": [

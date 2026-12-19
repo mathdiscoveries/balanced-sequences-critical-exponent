@@ -4,25 +4,19 @@ version: "v0.4"
 project:
   name: "Balanced-Sequence Repetition Threshold Refutation: Exact RTB(7) = 6/5, RTB(9) = 8/7, and RTB(10) = 9/8"
   description: >-
-    Unconditional Lean 4 (v4.35.0) + Mathlib formalization establishing exact
-    values of the balanced-sequence repetition threshold RTB(d) for alphabets of
-    size 7, 9, and 10: RTB(7) = RTB*(7) = 6/5 < 5/4, RTB(9) = RTB*(9) = 8/7 < 7/6,
-    and RTB(10) = RTB*(10) = 9/8 < 8/7, refuting three of the six values
+    Unconditional Lean 4 + Mathlib formalization establishing exact values of
+    the balanced-sequence repetition threshold RTB(d) for alphabet sizes 7, 9,
+    and 10: RTB(7) = RTB*(7) = 6/5 < 5/4, RTB(9) = RTB*(9) = 8/7 < 7/6, and
+    RTB(10) = RTB*(10) = 9/8 < 8/7, refuting three of the six values
     (d - 2)/(d - 3) listed as established for 5 <= d <= 10 in papers from 2018
-    to 2023. Each infimum is proved both from below via an exhaustive finite
-    prefix-refutation witness tree checked by kernel reduction (905, 2941, and
-    4868 nodes respectively) and from above via an explicit 1-balanced
-    Sturmian-colouring witness (v7, v9, v10) using all d letters and attaining
-    its critical exponent as a maximum over minimal-period factors. Main results
-    in the companion paper: 6 of 6 in Lean 4 (100%) · 12 of 12 abstract claims
-    in Lean 4 (100%) · 18 of 18 paper claims in Lean 4 (100%) · 0 by external
-    certificate · 0 by written proof. Within BalancedRepetitionThreshold, 11 of
-    13 Lean files import Mathlib; all 26 compared theorems in Solution.lean and
-    all 193 public theorems in BalancedRepetitionThreshold compile with zero
-    sorry, zero native_decide, and Lean's standard axioms only. The cases d = 5,
-    6, 8, and d >= 11 are not addressed. Companion working paper and
-    verification archives are hosted at
-    https://mathdiscoveries.org/results/balanced-sequences-critical-exponent.
+    to 2023. Each infimum is proved from below via an exhaustive kernel-checked
+    finite prefix-refutation tree (905, 2941, and 4868 nodes) and from above via
+    an explicit 1-balanced Sturmian-colouring witness (v7, v9, v10) using all d
+    letters and attaining its critical exponent over minimal-period factors. All
+    27 compared theorems (6 of 6 main results) compile with zero sorry, zero
+    native_decide, and standard axioms only. The cases d = 5, 6, 8, and d >= 11
+    are not addressed.
+    https://mathdiscoveries.org/results/balanced-sequences-critical-exponent
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -31,7 +25,7 @@ project:
 
 classification:
   arxiv: ["math.CO", "cs.FL"]
-  msc2020: ["68R15", "05A05", "11J70", "68V20"]
+  msc2020: ["68R15", "05A05", "11J70"]
 
 sources:
   - title: "Balanced-Sequence Repetition Threshold Refutation: Exact RTB(7) = 6/5, RTB(9) = 8/7, and RTB(10) = 9/8"
@@ -46,7 +40,7 @@ sources:
       Discovery of the modified Sturmian slopes for v7, v9, and v10, all Lean 4
       + Mathlib proofs (both finite lower-bound witness trees and all-periods
       rotation-engine upper bounds), and internal adversarial reviews were
-      produced by AI systems built and directed by Tyler B. Hughes. The
+      produced by AI systems. The
       periodic colouring words of v7 and v9 are those of x7 and x9 in Table 1 of
       Rampersad, Shallit, and Vandomme (arXiv:1801.05334), and v10 uses the
       delta = 5 instance of the x_{2*delta} colouring family of Dvorakova,
@@ -76,10 +70,22 @@ sources:
     location: "arXiv:1902.00503 (2019)"
     relationship: background
     note: >-
-      Abstract, opening of Section 3, and Section 4 read; rest unread [to
-      check]. Establishes E(x_5) = 3/2 and reports the five longest 5-letter
-      balanced words of critical exponent < 3/2 (length 44), used as an external
-      calibration check in the companion paper.
+      Read in full (arXiv:1902.00503v3). Establishes E(x_5) = 3/2 (Section 3)
+      and reports the five longest 5-letter balanced words of critical exponent
+      < 3/2 (length 44, Section 4), used as an external calibration check in the
+      companion paper.
+  - title: "Decision algorithms for Ostrowski-automatic sequences"
+    authors:
+      - "Aseem R. Baranwal"
+    id: "https://hdl.handle.net/10012/15845"
+    type: other
+    location: "Master's thesis, University of Waterloo (2020)"
+    relationship: background
+    note: >-
+      Read in full. Primary proof of E(x_k) = (k - 2)/(k - 3) for 5 <= k <= 8
+      using Ostrowski addition automata in Walnut (Section 4.1.3, pp. 25-27,
+      Table 4.2) and explicit realizing factor x_7[2..6] = 03140 of exponent
+      5/4 (p. 26).
   - title: "On balanced sequences and their critical exponent"
     authors:
       - "Francesco Dolce"
@@ -90,9 +96,9 @@ sources:
     location: "arXiv:2108.07503 (2022)"
     relationship: background
     note: >-
-      Abstract, introduction, Section 10, and opening of appendix read; method
-      sections unread [to check]. Computes E(x_9) = 7/6 and E(x_10) = 8/7 and
-      cites the lower bound E(v) >= 7/6 for 9-letter balanced sequences.
+      Read in full (arXiv:2108.07503v2). Computes E(x_9) = 7/6 and E(x_10) = 8/7
+      (Section 10, Table 3, and Appendix) and cites the lower bound
+      E(v) >= 7/6 for 9-letter balanced sequences.
   - title: "On minimal critical exponent of balanced sequences"
     authors:
       - "Ľubomíra Dvořáková"
@@ -119,7 +125,7 @@ sources:
     location: "arXiv:2208.00366 (2022)"
     relationship: background
     note: >-
-      Abstract and introduction read; body unread [to check]. Lists
+      Read in full (arXiv:2208.00366v1). Introduction lists
       RTB(d) = 1 + 1/(d - 3) for 5 <= d <= 10 as known.
   - title: "An upper bound on asymptotic repetitive threshold of balanced sequences via colouring of the Fibonacci sequence"
     authors:
@@ -130,8 +136,9 @@ sources:
     location: "arXiv:2211.11877 (2022)"
     relationship: background
     note: >-
-      Abstract read; body unread [to check]. Notes that the balanced repetition
-      threshold is known to be at least 1 + 1/(d - 2) for each d >= 3.
+      Read in full (arXiv:2211.11877v1). Abstract and introduction note that the
+      balanced repetition threshold is known to be at least 1 + 1/(d - 2) for
+      each d >= 3.
   - title: "The repetition threshold of episturmian sequences"
     authors:
       - "Ľubomíra Dvořáková"
@@ -141,40 +148,48 @@ sources:
     location: "arXiv:2309.00988 (2023)"
     relationship: background
     note: >-
-      Abstract and introduction read; body unread [to check]. Repeats the list
+      Read in full (arXiv:2309.00988v1). Introduction repeats the list
       RT(C_d) = 1 + 1/(d - 3) for 5 <= d <= 10 for the class of balanced
       sequences.
   - title: "Suites équilibrées"
     authors:
       - "Pascal Hubert"
+    id: "https://doi.org/10.1016/S0304-3975(98)00202-3"
     type: paper
-    location: "Theoretical Computer Science 242 (2000), 91-108"
+    location: "Theoretical Computer Science 242 (2000), 91-108 (Zbl 0944.68149)"
     relationship: background
     note: >-
-      Unread [to check]. Cited only as the historical origin (per arXiv:1801.05334
-      and arXiv:2112.02854) of characterizing aperiodic balanced words as
-      colourings of Sturmian words by constant-gap words; our Lean proofs do not
-      depend on Hubert's characterization.
+      Bibliographic metadata verified against Crossref and zbMATH; the
+      publisher PDF returned HTTP 403 and the primary text was not accessed.
+      Cited strictly for background attribution via full-text Rampersad,
+      Shallit, and Vandomme (arXiv:1801.05334) and Dvorakova, Pelantova,
+      Opocenska, and Shur (arXiv:2112.02854) for the characterization of
+      recurrent aperiodic balanced sequences as constant-gap colourings of
+      Sturmian words. No proof in this package uses that characterization; only
+      the direct 1-balance direction is proved.
 
 related_formalizations: []
 
 status:
   scope: >-
     Unconditionally proved in Lean 4 (v4.35.0) + Mathlib with standard axioms
-    only (zero sorry, zero native_decide; 11 of 13 files in
-    BalancedRepetitionThreshold import Mathlib): 26 compared theorems (193
-    public declarations across the supporting library) establishing exact
+    only (zero sorry in Solution.lean and the audited library, zero
+    native_decide; Challenge.lean holds the 27 intentional Palomar Comparator
+    sorry placeholders; 13 of 14 files in BalancedRepetitionThreshold import
+    Mathlib): 27 compared theorems (200 explicitly listed public theorems and
+    lemmas across the supporting library) establishing exact
     RTB(7) = RTB_strict(7) = 6/5 < 5/4, RTB(9) = RTB_strict(9) = 8/7 < 7/6, and
     RTB(10) = RTB_strict(10) = 9/8 < 8/7, universal lower bounds E(w) >= 6/5,
     8/7, 9/8 for every 1-balanced sequence over Fin 7, Fin 9, Fin 10 via
     exhaustive kernel-checked witness trees (905, 2941, and 4868 nodes), direct
-    1-balance, full alphabet usage, explicit attaining factors, and exact
-    critical exponents of the Sturmian-colouring witnesses v7, v9, v10 (attained
-    in minPeriodExponentSet), plus equivalence of the minimal-period and
-    any-period critical exponent definitions. Companion paper coverage: 6 of 6
-    main results in Lean 4 (100%) · 12 of 12 abstract claims in Lean 4 (100%) ·
-    18 of 18 paper claims in Lean 4 (100%) · 0 by external certificate · 0 by
-    written proof. The cases d = 5, 6, 8, and d >= 11 are not addressed.
+    1-balance, full alphabet usage, explicit attaining factors, exact critical
+    exponents of the Sturmian-colouring witnesses v7, v9, v10 (attained in
+    minPeriodExponentSet), aperiodicity and uniform recurrence of v7, v9, v10
+    with RTB_recurrent(d) = RTB_uniformlyRecurrent(d) = RTB(d), plus
+    equivalence of the minimal-period and any-period critical exponent
+    definitions. Companion paper coverage: 6 of 6 main results in Lean 4 (100%)
+    · 15 of 15 abstract claims in Lean 4 (100%) · 0 by external certificate ·
+    0 by written proof. The cases d = 5, 6, 8, and d >= 11 are not addressed.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -183,43 +198,35 @@ automation:
   methods:
     - method: agent
       models: []
-      framework: "AI research agent pipeline built and directed by Tyler B. Hughes"
-      tool_setup: >-
-        Autonomous builder, adversarial falsifier, and blind Lean auditor agents
-        found the Sturmian slopes for v7, v9, and v10, constructed the finite
-        lower-bound refutation trees and unified circle-rotation / continued-
-        fraction engine, wrote the Lean 4 + Mathlib formalization, and verified
-        every declaration in the kernel.
+      framework: "AI systems"
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
-        hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+        hardware: "local machine and Google Cloud VMs"
+      prompting_notes: "Statement-first pure-kernel Lean 4 formalization; lower bounds are exhaustive kernel-checked prefix-refutation trees."
   spend_usd: "not tracked"
-  notes: >-
-    All proof discovery, Lean 4 formalization, finite witness trees, and
-    internal adversarial reviews were produced by AI systems built and
-    directed by Tyler B. Hughes. No human mathematician has yet refereed the
-    proof.
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
-    None. All 18 of 18 claims in the companion working draft (6 of 6 main
-    results and 12 of 12 abstract claims) are formalized and proved in Lean 4
+    None. All claims in the companion working draft (6 of 6 main results
+    and 15 of 15 abstract claims) are formalized and proved in Lean 4
     with exact statement fidelity and no extra recurrence, aperiodicity, or
     alphabet-usage hypotheses. The cases d = 5, 6, 8, and d >= 11 are outside
     the scope of both the companion draft and this formalization.
 
 review:
-  status: agent-reviewed
-  reviewers:
-    - "Internal adversarial falsifier, cross-model referee, and blind Lean auditor agents"
+  status: unchecked
+  reviewers: []
   notes: >-
-    Independently cold-built and audited internally with zero warnings, zero
-    sorry, zero native_decide, and standard axioms only via
-    BalancedRepetitionThreshold/Verify.lean. Independent mechanical Lean
-    checking and automated editorial checks are recorded in Palomar's report.
-    No human mathematician has yet refereed the proof.
+    Mechanically checked via lake build, the Lean 4.35 kernel, and
+    BalancedRepetitionThreshold/Verify.lean (Solution.lean and the audited
+    library use zero sorry, zero native_decide, and standard axioms only, while
+    Challenge.lean intentionally holds the 27 Palomar Comparator sorry
+    placeholders). Independent Palomar Comparator checking of Solution.lean
+    against Challenge.lean runs after submission. No human mathematician has
+    yet refereed the proof.
 
 alignment:
   namespace: "BalancedRepetitionThresholdChallenge"
@@ -350,10 +357,15 @@ alignment:
       status: proved
       note: "Proves sSup (minPeriodExponentSet w) = critExp w for every w : N -> Fin d."
     - source: "Combined headline theorem for d in {7, 9, 10}"
-      lean: "BalancedRepetitionThresholdChallenge.r22_1_1_main"
+      lean: "BalancedRepetitionThresholdChallenge.rtb_7_9_10_main"
       module: "Challenge"
       status: proved
       note: "Bundles exact RTB, RTB_strict, strict refutation, and attained witnesses v7, v9, v10."
+    - source: "Aperiodicity and uniform recurrence of v7, v9, v10 and equality of RTB_recurrent and RTB_uniformlyRecurrent with RTB"
+      lean: "BalancedRepetitionThresholdChallenge.prop_recurrence"
+      module: "Challenge"
+      status: proved
+      note: "Each v_d (d in {7, 9, 10}) is aperiodic and uniformly recurrent, so RTB_recurrent(d) = RTB_uniformlyRecurrent(d) = RTB(d)."
 
 acknowledgements: >-
   Built on Lean 4 and Mathlib. Periodic colouring words for v7 and v9 reuse the

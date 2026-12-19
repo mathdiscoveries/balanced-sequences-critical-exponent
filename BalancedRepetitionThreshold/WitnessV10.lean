@@ -1,8 +1,21 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import BalancedRepetitionThreshold.RotationEngine
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Change
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.NormNum.Irrational
+import Mathlib.Tactic.NormNum.RealSqrt
+import Mathlib.Tactic.Ring
 
 /-!
 # Exact Unconditional Proof for the 10-Letter Balanced Witness `v10` (`E(v10) = 9 / 8`)

@@ -1,8 +1,18 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import BalancedRepetitionThreshold.Defs
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Change
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Relation.Symm
+import Mathlib.Tactic.Ring
 
 /-!
 # Mechanical Sturmian Sequences, Colouring, and Direct Universal Balance Proof

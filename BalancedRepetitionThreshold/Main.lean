@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import BalancedRepetitionThreshold.LowerBound7
@@ -7,10 +12,10 @@ public import BalancedRepetitionThreshold.WitnessV7
 public import BalancedRepetitionThreshold.WitnessV9
 public import BalancedRepetitionThreshold.WitnessV10
 
-import Mathlib.Tactic
+import Mathlib.Tactic.NormNum
 
 /-!
-# Main Theorems for `R22-1-1` with `v7`: Exact Values of `RTB(7)`, `RTB(9)`, and `RTB(10)`
+# Main Theorems: Exact Values of `RTB(7)`, `RTB(9)`, and `RTB(10)`
 
 Combines the three unconditional pure-kernel lower-bound witness trees (`LowerBound7`, `LowerBound9`,
 `LowerBound10`) and the three unconditional Sturmian-colouring upper-bound witnesses (`WitnessV7`,
@@ -99,14 +104,14 @@ theorem rtb_10_lt_printed : RTB 10 < (((8 : ℝ) / (7 : ℝ) : ℝ) : EReal) := 
   rw [rtb_10_eq, EReal.coe_lt_coe_iff]
   norm_num
 
-/-! ## Combined Headline Theorem (`R22-1-1` with `v7`) -/
+/-! ## Combined Headline Theorem -/
 
-/-- **Combined Headline Theorem (`R22-1-1` with `v7`)**:
+/-- **Combined Headline Theorem**:
 Exact values `RTB(7) = 6/5`, `RTB(9) = 8/7`, `RTB(10) = 9/8` (both unrestricted and strict
 all-letters variants), strict refutation of the printed values `5/4`, `7/6`, `8/7`, and attained
 balanced witnesses `v7`, `v9`, `v10` using all `d` letters with critical exponents achieved as
 maxima in `minPeriodExponentSet`. -/
-theorem r22_1_1_main :
+theorem rtb_7_9_10_main :
     (RTB 7 = (((6 : ℝ) / (5 : ℝ) : ℝ) : EReal) ∧
      RTB_strict 7 = (((6 : ℝ) / (5 : ℝ) : ℝ) : EReal) ∧
      RTB 7 < (((5 : ℝ) / (4 : ℝ) : ℝ) : EReal) ∧

@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import Mathlib.Basic.Real.Basic
@@ -8,7 +13,8 @@ public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.List.Count
 public import BalancedRepetitionThreshold
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.IntervalCases
 
 @[expose] public section
 
@@ -58,6 +64,28 @@ noncomputable def RTB (d : ℕ) : EReal :=
 letters. -/
 noncomputable def RTB_strict (d : ℕ) : EReal :=
   sInf { e : EReal | ∃ w : ℕ → Fin d, IsBalanced w ∧ UsesAllLetters w ∧ critExp w = e }
+
+/-- An infinite sequence `w` is eventually periodic if it has a positive period from some
+index `N` onward. -/
+def IsEventuallyPeriodic {α : Type*} (w : ℕ → α) : Prop :=
+  ∃ N p : ℕ, 0 < p ∧ ∀ n : ℕ, N ≤ n → w (n + p) = w n
+
+/-- An infinite sequence `w` is recurrent if every factor occurs again strictly to the right. -/
+def IsRecurrent {α : Type*} (w : ℕ → α) : Prop :=
+  ∀ i L : ℕ, ∃ j : ℕ, i < j ∧ factor w j L = factor w i L
+
+/-- An infinite sequence `w` is uniformly recurrent if every factor occurs within a bounded
+distance `B` of every position `m`. -/
+def IsUniformlyRecurrent {α : Type*} (w : ℕ → α) : Prop :=
+  ∀ i L : ℕ, ∃ B : ℕ, ∀ m : ℕ, ∃ j : ℕ, m ≤ j ∧ j ≤ m + B ∧ factor w j L = factor w i L
+
+/-- Repetition threshold restricted to recurrent balanced words on `Fin d`. -/
+noncomputable def RTB_recurrent (d : ℕ) : EReal :=
+  sInf { e : EReal | ∃ w : ℕ → Fin d, IsBalanced w ∧ IsRecurrent w ∧ critExp w = e }
+
+/-- Repetition threshold restricted to uniformly recurrent balanced words on `Fin d`. -/
+noncomputable def RTB_uniformlyRecurrent (d : ℕ) : EReal :=
+  sInf { e : EReal | ∃ w : ℕ → Fin d, IsBalanced w ∧ IsUniformlyRecurrent w ∧ critExp w = e }
 
 /-- Mechanical Sturmian sequence of rare-letter frequency `α ∈ (0, 1)`:
 `true` represents the rare letter `a`, `false` represents the frequent letter `b`. -/
@@ -325,7 +353,7 @@ theorem sSup_minPeriodExponentSet_eq_critExp {d : ℕ} (w : ℕ → Fin d) :
 /-- Combined headline theorem bundling exact values `RTB(7) = 6/5`, `RTB(9) = 8/7`, `RTB(10) = 9/8`,
 strict all-letters variants, strict refutations of `5/4`, `7/6`, `8/7`, and explicit attained
 balanced witnesses `v7`, `v9`, and `v10`. -/
-theorem r22_1_1_main :
+theorem rtb_7_9_10_main :
     (RTB 7 = (((6 : ℝ) / (5 : ℝ) : ℝ) : EReal) ∧
      RTB_strict 7 = (((6 : ℝ) / (5 : ℝ) : ℝ) : EReal) ∧
      RTB 7 < (((5 : ℝ) / (4 : ℝ) : ℝ) : EReal) ∧
@@ -350,5 +378,17 @@ theorem r22_1_1_main :
       v9_critExp_eq.1, v9_critExp_eq.2⟩,
    ⟨rtb_10_eq, rtb_strict_10_eq, rtb_10_lt_printed, v10_isBalanced, v10_usesAllLetters,
       v10_critExp_eq.1, v10_critExp_eq.2⟩⟩
+
+/-- Aperiodicity and uniform recurrence of `v7`, `v9`, and `v10`, implying that the recurrent
+and uniformly recurrent balanced repetition thresholds equal `RTB d` for `d ∈ {7, 9, 10}`. -/
+theorem prop_recurrence :
+    (¬ IsEventuallyPeriodic v7 ∧ IsUniformlyRecurrent v7 ∧
+      RTB_recurrent 7 = RTB 7 ∧ RTB_uniformlyRecurrent 7 = RTB 7) ∧
+    (¬ IsEventuallyPeriodic v9 ∧ IsUniformlyRecurrent v9 ∧
+      RTB_recurrent 9 = RTB 9 ∧ RTB_uniformlyRecurrent 9 = RTB 9) ∧
+    (¬ IsEventuallyPeriodic v10 ∧ IsUniformlyRecurrent v10 ∧
+      RTB_recurrent 10 = RTB 10 ∧ RTB_uniformlyRecurrent 10 = RTB 10) := by
+  rw [v7_eq, v9_eq, v10_eq]
+  exact BalancedRepetitionThreshold.prop_recurrence
 
 end BalancedRepetitionThresholdChallenge

@@ -1,7 +1,11 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import BalancedRepetitionThreshold
-public import Solution
 
 /-! # Complete Kernel Axiom Audit for `BalancedRepetitionThreshold`
 
@@ -221,32 +225,13 @@ modules in `BalancedRepetitionThreshold` (`missing = []`, `extra = []`, `dups = 
 #print axioms BalancedRepetitionThreshold.rtb_10_eq
 #print axioms BalancedRepetitionThreshold.rtb_strict_10_eq
 #print axioms BalancedRepetitionThreshold.rtb_10_lt_printed
-#print axioms BalancedRepetitionThreshold.r22_1_1_main
+#print axioms BalancedRepetitionThreshold.rtb_7_9_10_main
 
--- Solution.lean (26 Palomar compared theorems)
-#print axioms BalancedRepetitionThresholdChallenge.rtb_7_eq
-#print axioms BalancedRepetitionThresholdChallenge.rtb_9_eq
-#print axioms BalancedRepetitionThresholdChallenge.rtb_10_eq
-#print axioms BalancedRepetitionThresholdChallenge.rtb_7_lt_printed
-#print axioms BalancedRepetitionThresholdChallenge.rtb_9_lt_printed
-#print axioms BalancedRepetitionThresholdChallenge.rtb_10_lt_printed
-#print axioms BalancedRepetitionThresholdChallenge.rtb_strict_7_eq
-#print axioms BalancedRepetitionThresholdChallenge.rtb_strict_9_eq
-#print axioms BalancedRepetitionThresholdChallenge.rtb_strict_10_eq
-#print axioms BalancedRepetitionThresholdChallenge.critExp_ge_7
-#print axioms BalancedRepetitionThresholdChallenge.critExp_ge_9
-#print axioms BalancedRepetitionThresholdChallenge.critExp_ge_10
-#print axioms BalancedRepetitionThresholdChallenge.v7_isBalanced
-#print axioms BalancedRepetitionThresholdChallenge.v9_isBalanced
-#print axioms BalancedRepetitionThresholdChallenge.v10_isBalanced
-#print axioms BalancedRepetitionThresholdChallenge.v7_usesAllLetters
-#print axioms BalancedRepetitionThresholdChallenge.v9_usesAllLetters
-#print axioms BalancedRepetitionThresholdChallenge.v10_usesAllLetters
-#print axioms BalancedRepetitionThresholdChallenge.v7_attains
-#print axioms BalancedRepetitionThresholdChallenge.v9_attains
-#print axioms BalancedRepetitionThresholdChallenge.v10_attains
-#print axioms BalancedRepetitionThresholdChallenge.v7_critExp_eq
-#print axioms BalancedRepetitionThresholdChallenge.v9_critExp_eq
-#print axioms BalancedRepetitionThresholdChallenge.v10_critExp_eq
-#print axioms BalancedRepetitionThresholdChallenge.sSup_minPeriodExponentSet_eq_critExp
-#print axioms BalancedRepetitionThresholdChallenge.r22_1_1_main
+-- Recurrence.lean (7 declarations)
+#print axioms BalancedRepetitionThreshold.isRecurrent_of_isUniformlyRecurrent
+#print axioms BalancedRepetitionThreshold.not_isEventuallyPeriodic_of_critExp_le
+#print axioms BalancedRepetitionThreshold.isUniformlyRecurrent_colour_sturmian
+#print axioms BalancedRepetitionThreshold.v7_aperiodic_and_recurrence
+#print axioms BalancedRepetitionThreshold.v9_aperiodic_and_recurrence
+#print axioms BalancedRepetitionThreshold.v10_aperiodic_and_recurrence
+#print axioms BalancedRepetitionThreshold.prop_recurrence

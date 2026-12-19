@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
 module
 
 public import Mathlib.Basic.Real.Basic
@@ -7,7 +12,11 @@ public import Mathlib.Data.Fin.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.List.Count
 
-import Mathlib.Tactic
+import Mathlib.Tactic.Common
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Relation.Symm
+import Mathlib.Tactic.Ring
 
 /-!
 # Exact Definitions for Balanced Sequences and Repetition Thresholds `RTB(d)`

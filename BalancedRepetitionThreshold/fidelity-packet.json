@@ -1,0 +1,679 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.HasPeriod",
+      "type": "{α : Type u_1} → (ℕ → α) → ℕ → ℕ → ℕ → Prop",
+      "value": "fun {α : Type u_1} (w : ℕ → α) (i L p : ℕ) => 0 < p ∧ p ≤ L ∧ ∀ (k : ℕ), k + p < L → w (i + k) = w (i + k + p)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℤ"
+      ],
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.IsBalanced",
+      "type": "{d : ℕ} → (ℕ → Fin d) → Prop",
+      "value": "fun {d : ℕ} (w : ℕ → Fin d) =>\n  ∀ (a : Fin d) (L i j : ℕ),\n    |↑(List.count a (BalancedRepetitionThresholdChallenge.factor w i L)) -\n          ↑(List.count a (BalancedRepetitionThresholdChallenge.factor w j L))| ≤\n      1",
+      "value_typed": "fun {d : ℕ} (w : ℕ → Fin d) =>\n  ∀ (a : Fin d) (L i j : ℕ),\n    |(↑(List.count a (BalancedRepetitionThresholdChallenge.factor w i L)) : ℤ) -\n          (↑(List.count a (BalancedRepetitionThresholdChallenge.factor w j L)) : ℤ)| ≤\n      1"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.IsEventuallyPeriodic",
+      "type": "{α : Type u_1} → (ℕ → α) → Prop",
+      "value": "fun {α : Type u_1} (w : ℕ → α) => ∃ (N : ℕ) (p : ℕ), 0 < p ∧ ∀ (n : ℕ), N ≤ n → w (n + p) = w n"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.IsMinPeriod",
+      "type": "{α : Type u_1} → (ℕ → α) → ℕ → ℕ → ℕ → Prop",
+      "value": "fun {α : Type u_1} (w : ℕ → α) (i L p : ℕ) =>\n  BalancedRepetitionThresholdChallenge.HasPeriod w i L p ∧\n    ∀ (q : ℕ), BalancedRepetitionThresholdChallenge.HasPeriod w i L q → p ≤ q"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.IsRecurrent",
+      "type": "{α : Type u_1} → (ℕ → α) → Prop",
+      "value": "fun {α : Type u_1} (w : ℕ → α) =>\n  ∀ (i L : ℕ),\n    ∃ (j : ℕ),\n      i < j ∧ BalancedRepetitionThresholdChallenge.factor w j L = BalancedRepetitionThresholdChallenge.factor w i L"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.IsUniformlyRecurrent",
+      "type": "{α : Type u_1} → (ℕ → α) → Prop",
+      "value": "fun {α : Type u_1} (w : ℕ → α) =>\n  ∀ (i L : ℕ),\n    ∃ (B : ℕ),\n      ∀ (m : ℕ),\n        ∃ (j : ℕ),\n          m ≤ j ∧\n            j ≤ m + B ∧\n              BalancedRepetitionThresholdChallenge.factor w j L = BalancedRepetitionThresholdChallenge.factor w i L"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.RTB",
+      "type": "ℕ → EReal",
+      "value": "fun (d : ℕ) =>\n  sInf\n    {e : EReal |\n      ∃ (w : ℕ → Fin d),\n        BalancedRepetitionThresholdChallenge.IsBalanced w ∧ BalancedRepetitionThresholdChallenge.critExp w = e}"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.RTB_recurrent",
+      "type": "ℕ → EReal",
+      "value": "fun (d : ℕ) =>\n  sInf\n    {e : EReal |\n      ∃ (w : ℕ → Fin d),\n        BalancedRepetitionThresholdChallenge.IsBalanced w ∧\n          BalancedRepetitionThresholdChallenge.IsRecurrent w ∧ BalancedRepetitionThresholdChallenge.critExp w = e}"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.RTB_strict",
+      "type": "ℕ → EReal",
+      "value": "fun (d : ℕ) =>\n  sInf\n    {e : EReal |\n      ∃ (w : ℕ → Fin d),\n        BalancedRepetitionThresholdChallenge.IsBalanced w ∧\n          BalancedRepetitionThresholdChallenge.UsesAllLetters w ∧ BalancedRepetitionThresholdChallenge.critExp w = e}"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.RTB_uniformlyRecurrent",
+      "type": "ℕ → EReal",
+      "value": "fun (d : ℕ) =>\n  sInf\n    {e : EReal |\n      ∃ (w : ℕ → Fin d),\n        BalancedRepetitionThresholdChallenge.IsBalanced w ∧\n          BalancedRepetitionThresholdChallenge.IsUniformlyRecurrent w ∧\n            BalancedRepetitionThresholdChallenge.critExp w = e}"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.UsesAllLetters",
+      "type": "{d : ℕ} → (ℕ → Fin d) → Prop",
+      "value": "fun {d : ℕ} (w : ℕ → Fin d) => ∀ (a : Fin d), ∃ (i : ℕ), w i = a"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.colour",
+      "type": "{d : ℕ} → (ℕ → Bool) → (ℕ → Fin d) → (ℕ → Fin d) → ℕ → Fin d",
+      "value": "fun {d : ℕ} (u : ℕ → Bool) (y y' : ℕ → Fin d) (n : ℕ) =>\n  if u n = true then y (BalancedRepetitionThresholdChallenge.countTrue u n)\n  else y' (BalancedRepetitionThresholdChallenge.countFalse u n)"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.countFalse",
+      "type": "(ℕ → Bool) → ℕ → ℕ",
+      "value": "fun (u : ℕ → Bool) (n : ℕ) => {j ∈ Finset.range n | u j = false}.card"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.countTrue",
+      "type": "(ℕ → Bool) → ℕ → ℕ",
+      "value": "fun (u : ℕ → Bool) (n : ℕ) => {j ∈ Finset.range n | u j = true}.card"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.critExp",
+      "type": "{d : ℕ} → (ℕ → Fin d) → EReal",
+      "value": "fun {d : ℕ} (w : ℕ → Fin d) => sSup (BalancedRepetitionThresholdChallenge.exponentSet w)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.exponentSet",
+      "type": "{d : ℕ} → (ℕ → Fin d) → Set EReal",
+      "value": "fun {d : ℕ} (w : ℕ → Fin d) =>\n  {e : EReal | ∃ (i : ℕ) (L : ℕ) (p : ℕ), BalancedRepetitionThresholdChallenge.HasPeriod w i L p ∧ e = ↑(↑L / ↑p)}",
+      "value_typed": "fun {d : ℕ} (w : ℕ → Fin d) =>\n  {e : EReal |\n    ∃ (i : ℕ) (L : ℕ) (p : ℕ),\n      BalancedRepetitionThresholdChallenge.HasPeriod w i L p ∧ e = (↑((↑L : ℝ) / (↑p : ℝ)) : EReal)}"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.factor",
+      "type": "{α : Type u_1} → (ℕ → α) → ℕ → ℕ → List α",
+      "value": "fun {α : Type u_1} (w : ℕ → α) (i L : ℕ) => List.map (fun (j : ℕ) => w (i + j)) (List.range L)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.minPeriodExponentSet",
+      "type": "{d : ℕ} → (ℕ → Fin d) → Set EReal",
+      "value": "fun {d : ℕ} (w : ℕ → Fin d) =>\n  {e : EReal | ∃ (i : ℕ) (L : ℕ) (p : ℕ), BalancedRepetitionThresholdChallenge.IsMinPeriod w i L p ∧ e = ↑(↑L / ↑p)}",
+      "value_typed": "fun {d : ℕ} (w : ℕ → Fin d) =>\n  {e : EReal |\n    ∃ (i : ℕ) (L : ℕ) (p : ℕ),\n      BalancedRepetitionThresholdChallenge.IsMinPeriod w i L p ∧ e = (↑((↑L : ℝ) / (↑p : ℝ)) : EReal)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.sturmian",
+      "type": "ℝ → ℕ → Bool",
+      "value": "fun (α : ℝ) (n : ℕ) => decide (⌊↑(n + 2) * α⌋ - ⌊↑(n + 1) * α⌋ = 1)",
+      "value_typed": "fun (α : ℝ) (n : ℕ) => decide (⌊(↑(n + 2) : ℝ) * α⌋ - ⌊(↑(n + 1) : ℝ) * α⌋ = 1)"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.v10",
+      "type": "ℕ → Fin 10",
+      "value": "BalancedRepetitionThresholdChallenge.colour\n  (BalancedRepetitionThresholdChallenge.sturmian BalancedRepetitionThresholdChallenge.α10)\n  BalancedRepetitionThresholdChallenge.y10 BalancedRepetitionThresholdChallenge.y'10"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.v7",
+      "type": "ℕ → Fin 7",
+      "value": "BalancedRepetitionThresholdChallenge.colour\n  (BalancedRepetitionThresholdChallenge.sturmian BalancedRepetitionThresholdChallenge.α7)\n  BalancedRepetitionThresholdChallenge.y7 BalancedRepetitionThresholdChallenge.y'7"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.v9",
+      "type": "ℕ → Fin 9",
+      "value": "BalancedRepetitionThresholdChallenge.colour\n  (BalancedRepetitionThresholdChallenge.sturmian BalancedRepetitionThresholdChallenge.α9)\n  BalancedRepetitionThresholdChallenge.y9 BalancedRepetitionThresholdChallenge.y'9"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.y'10",
+      "type": "ℕ → Fin 10",
+      "value": "fun (k : ℕ) =>\n  match k % 5 with\n  | 0 => 5\n  | 1 => 6\n  | 2 => 7\n  | 3 => 8\n  | x => 9"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.y'7",
+      "type": "ℕ → Fin 7",
+      "value": "fun (k : ℕ) =>\n  match k % 12 with\n  | 0 => 0\n  | 1 => 1\n  | 2 => 2\n  | 3 => 3\n  | 4 => 0\n  | 5 => 4\n  | 6 => 2\n  | 7 => 1\n  | 8 => 0\n  | 9 => 3\n  | 10 => 2\n  | x => 4"
+    },
+    {
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.y'9",
+      "type": "ℕ → Fin 9",
+      "value": "fun (k : ℕ) =>\n  match k % 24 with\n  | 0 => 2\n  | 1 => 5\n  | 2 => 3\n  | 3 => 6\n  | 4 => 4\n  | 5 => 7\n  | 6 => 2\n  | 7 => 8\n  | 8 => 3\n  | 9 => 5\n  | 10 => 4\n  | 11 => 6\n  | 12 => 2\n  | 13 => 7\n  | 14 => 3\n  | 15 => 8\n  | 16 => 4\n  | 17 => 5\n  | 18 => 2\n  | 19 => 6\n  | 20 => 3\n  | 21 => 7\n  | 22 => 4\n  | x => 8"
+    },
+    {
+      "equations": [
+        {
+          "name": "BalancedRepetitionThresholdChallenge.y10.eq_1",
+          "statement": "∀ (k : ℕ),\n  BalancedRepetitionThresholdChallenge.y10 k =\n    match k % 5 with\n    | 0 => 0\n    | 1 => 1\n    | 2 => 2\n    | 3 => 3\n    | x => 4"
+        }
+      ],
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.y10",
+      "type": "ℕ → Fin 10",
+      "value": "fun (k : ℕ) =>\n  match k % 5 with\n  | 0 => 0\n  | 1 => 1\n  | 2 => 2\n  | 3 => 3\n  | x => 4"
+    },
+    {
+      "equations": [
+        {
+          "name": "BalancedRepetitionThresholdChallenge.y7.eq_1",
+          "statement": "∀ (k : ℕ),\n  BalancedRepetitionThresholdChallenge.y7 k =\n    match k % 2 with\n    | 0 => 5\n    | x => 6"
+        }
+      ],
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.y7",
+      "type": "ℕ → Fin 7",
+      "value": "fun (k : ℕ) =>\n  match k % 2 with\n  | 0 => 5\n  | x => 6"
+    },
+    {
+      "equations": [
+        {
+          "name": "BalancedRepetitionThresholdChallenge.y9.eq_1",
+          "statement": "∀ (k : ℕ),\n  BalancedRepetitionThresholdChallenge.y9 k =\n    match k % 2 with\n    | 0 => 0\n    | x => 1"
+        }
+      ],
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.y9",
+      "type": "ℕ → Fin 9",
+      "value": "fun (k : ℕ) =>\n  match k % 2 with\n  | 0 => 0\n  | x => 1"
+    },
+    {
+      "equations": [
+        {
+          "name": "BalancedRepetitionThresholdChallenge.α10.eq_1",
+          "statement": "BalancedRepetitionThresholdChallenge.α10 = (7 + √5) / 22"
+        }
+      ],
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.α10",
+      "type": "ℝ",
+      "value": "(7 + √5) / 22"
+    },
+    {
+      "equations": [
+        {
+          "name": "BalancedRepetitionThresholdChallenge.α7.eq_1",
+          "statement": "BalancedRepetitionThresholdChallenge.α7 = (11 - √10) / 37"
+        }
+      ],
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.α7",
+      "type": "ℝ",
+      "value": "(11 - √10) / 37"
+    },
+    {
+      "equations": [
+        {
+          "name": "BalancedRepetitionThresholdChallenge.α9.eq_1",
+          "statement": "BalancedRepetitionThresholdChallenge.α9 = (41 - 2 * √2) / 239"
+        }
+      ],
+      "kind": "def",
+      "name": "BalancedRepetitionThresholdChallenge.α9",
+      "type": "ℝ",
+      "value": "(41 - 2 * √2) / 239"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.RTB",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.RTB_recurrent",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.RTB_strict",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.RTB_uniformlyRecurrent",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.critExp",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.critExp_ge_10",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.critExp_ge_7",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.critExp_ge_9",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.exponentSet",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.minPeriodExponentSet",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_10_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_10_lt_printed",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_7_9_10_main",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_7_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_7_lt_printed",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_9_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_9_lt_printed",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_strict_10_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_strict_7_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.rtb_strict_9_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.sSup_minPeriodExponentSet_eq_critExp",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.v10_critExp_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.v7_critExp_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.v9_critExp_eq",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.y'10",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.y'7",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.y'9",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.y10",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.y7",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.y9",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.α10",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.α10",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.α7",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.α7",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.α9",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "BalancedRepetitionThresholdChallenge.α9",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "BalancedRepetitionThresholdChallenge.critExp_ge_10",
+      "statement": "∀ (w : ℕ → Fin 10), BalancedRepetitionThresholdChallenge.IsBalanced w → ↑(9 / 8) ≤ BalancedRepetitionThresholdChallenge.critExp w",
+      "statement_sha256": "44ca51fb2f9ab6a2398fac56e2b2cf8eccc06c0b73f6dbdc3b95f54ae5a0dccc",
+      "statement_typed": "∀ (w : ℕ → Fin 10), BalancedRepetitionThresholdChallenge.IsBalanced w → (↑(9 / 8) : EReal) ≤ BalancedRepetitionThresholdChallenge.critExp w"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.critExp_ge_7",
+      "statement": "∀ (w : ℕ → Fin 7), BalancedRepetitionThresholdChallenge.IsBalanced w → ↑(6 / 5) ≤ BalancedRepetitionThresholdChallenge.critExp w",
+      "statement_sha256": "482f17d075b511f3fdb82fc3ed97bcc86523d1f93e817065c39590fb54d1c9f5",
+      "statement_typed": "∀ (w : ℕ → Fin 7), BalancedRepetitionThresholdChallenge.IsBalanced w → (↑(6 / 5) : EReal) ≤ BalancedRepetitionThresholdChallenge.critExp w"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.critExp_ge_9",
+      "statement": "∀ (w : ℕ → Fin 9), BalancedRepetitionThresholdChallenge.IsBalanced w → ↑(8 / 7) ≤ BalancedRepetitionThresholdChallenge.critExp w",
+      "statement_sha256": "3927a2b856b927603238d5e84212f580751c9b59d09219fda3ca5d1d1557e006",
+      "statement_typed": "∀ (w : ℕ → Fin 9), BalancedRepetitionThresholdChallenge.IsBalanced w → (↑(8 / 7) : EReal) ≤ BalancedRepetitionThresholdChallenge.critExp w"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.prop_recurrence",
+      "statement": "(¬BalancedRepetitionThresholdChallenge.IsEventuallyPeriodic BalancedRepetitionThresholdChallenge.v7 ∧ BalancedRepetitionThresholdChallenge.IsUniformlyRecurrent BalancedRepetitionThresholdChallenge.v7 ∧ BalancedRepetitionThresholdChallenge.RTB_recurrent 7 = BalancedRepetitionThresholdChallenge.RTB 7 ∧ BalancedRepetitionThresholdChallenge.RTB_uniformlyRecurrent 7 = BalancedRepetitionThresholdChallenge.RTB 7) ∧ (¬BalancedRepetitionThresholdChallenge.IsEventuallyPeriodic BalancedRepetitionThresholdChallenge.v9 ∧ BalancedRepetitionThresholdChallenge.IsUniformlyRecurrent BalancedRepetitionThresholdChallenge.v9 ∧ BalancedRepetitionThresholdChallenge.RTB_recurrent 9 = BalancedRepetitionThresholdChallenge.RTB 9 ∧ BalancedRepetitionThresholdChallenge.RTB_uniformlyRecurrent 9 = BalancedRepetitionThresholdChallenge.RTB 9) ∧ ¬BalancedRepetitionThresholdChallenge.IsEventuallyPeriodic BalancedRepetitionThresholdChallenge.v10 ∧ BalancedRepetitionThresholdChallenge.IsUniformlyRecurrent BalancedRepetitionThresholdChallenge.v10 ∧ BalancedRepetitionThresholdChallenge.RTB_recurrent 10 = BalancedRepetitionThresholdChallenge.RTB 10 ∧ BalancedRepetitionThresholdChallenge.RTB_uniformlyRecurrent 10 = BalancedRepetitionThresholdChallenge.RTB 10",
+      "statement_sha256": "ddb87fe9a4b4c5a99ef86eccc65f437b29922be763231aa405110dd3d0d3f23d"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.rtb_10_eq",
+      "statement": "BalancedRepetitionThresholdChallenge.RTB 10 = ↑(9 / 8)",
+      "statement_sha256": "62bd6d57e3d14d1beb8cee69a98e4a9c8ba81f406b51b6613370cc2dee1080eb",
+      "statement_typed": "BalancedRepetitionThresholdChallenge.RTB 10 = (↑(9 / 8) : EReal)"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.rtb_10_lt_printed",
+      "statement": "BalancedRepetitionThresholdChallenge.RTB 10 < ↑(8 / 7)",
+      "statement_sha256": "6f46b5ef5e7a98be7250b964e6075eae1057cfcf69a037e05b8f6219646f43ec",
+      "statement_typed": "BalancedRepetitionThresholdChallenge.RTB 10 < (↑(8 / 7) : EReal)"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.rtb_7_9_10_main",
+      "statement": "(BalancedRepetitionThresholdChallenge.RTB 7 = ↑(6 / 5) ∧ BalancedRepetitionThresholdChallenge.RTB_strict 7 = ↑(6 / 5) ∧ BalancedRepetitionThresholdChallenge.RTB 7 < ↑(5 / 4) ∧ BalancedRepetitionThresholdChallenge.IsBalanced BalancedRepetitionThresholdChallenge.v7 ∧ BalancedRepetitionThresholdChallenge.UsesAllLetters BalancedRepetitionThresholdChallenge.v7 ∧ BalancedRepetitionThresholdChallenge.critExp BalancedRepetitionThresholdChallenge.v7 = ↑(6 / 5) ∧ ↑(6 / 5) ∈ BalancedRepetitionThresholdChallenge.minPeriodExponentSet BalancedRepetitionThresholdChallenge.v7) ∧ (BalancedRepetitionThresholdChallenge.RTB 9 = ↑(8 / 7) ∧ BalancedRepetitionThresholdChallenge.RTB_strict 9 = ↑(8 / 7) ∧ BalancedRepetitionThresholdChallenge.RTB 9 < ↑(7 / 6) ∧ BalancedRepetitionThresholdChallenge.IsBalanced BalancedRepetitionThresholdChallenge.v9 ∧ BalancedRepetitionThresholdChallenge.UsesAllLetters BalancedRepetitionThresholdChallenge.v9 ∧ BalancedRepetitionThresholdChallenge.critExp BalancedRepetitionThresholdChallenge.v9 = ↑(8 / 7) ∧ ↑(8 / 7) ∈ BalancedRepetitionThresholdChallenge.minPeriodExponentSet BalancedRepetitionThresholdChallenge.v9) ∧ BalancedRepetitionThresholdChallenge.RTB 10 = ↑(9 / 8) ∧ BalancedRepetitionThresholdChallenge.RTB_strict 10 = ↑(9 / 8) ∧ BalancedRepetitionThresholdChallenge.RTB 10 < ↑(8 / 7) ∧ BalancedRepetitionThresholdChallenge.IsBalanced BalancedRepetitionThresholdChallenge.v10 ∧ BalancedRepetitionThresholdChallenge.UsesAllLetters BalancedRepetitionThresholdChallenge.v10 ∧ BalancedRepetitionThresholdChallenge.critExp BalancedRepetitionThresholdChallenge.v10 = ↑(9 / 8) ∧ ↑(9 / 8) ∈ BalancedRepetitionThresholdChallenge.minPeriodExponentSet BalancedRepetitionThresholdChallenge.v10",
+      "statement_sha256": "3d4be8ba621bc7ba8b68a8a744e3f4c18fd6dd20b24c7433dbc21608aa682d4e",
+      "statement_typed": "(BalancedRepetitionThresholdChallenge.RTB 7 = (↑(6 / 5) : EReal) ∧ BalancedRepetitionThresholdChallenge.RTB_strict 7 = (↑(6 / 5) : EReal) ∧ BalancedRepetitionThresholdChallenge.RTB 7 < (↑(5 / 4) : EReal) ∧ BalancedRepetitionThresholdChallenge.IsBalanced BalancedRepetitionThresholdChallenge.v7 ∧ BalancedRepetitionThresholdChallenge.UsesAllLetters BalancedRepetitionThresholdChallenge.v7 ∧ BalancedRepetitionThresholdChallenge.critExp BalancedRepetitionThresholdChallenge.v7 = (↑(6 / 5) : EReal) ∧ (↑(6 / 5) : EReal) ∈ BalancedRepetitionThresholdChallenge.minPeriodExponentSet BalancedRepetitionThresholdChallenge.v7) ∧ (BalancedRepetitionThresholdChallenge.RTB 9 = (↑(8 / 7) : EReal) ∧ BalancedRepetitionThresholdChallenge.RTB_strict 9 = (↑(8 / 7) : EReal) ∧ BalancedRepetitionThresholdChallenge.RTB 9 < (↑(7 / 6) : EReal) ∧ BalancedRepetitionThresholdChallenge.IsBalanced BalancedRepetitionThresholdChallenge.v9 ∧ BalancedRepetitionThresholdChallenge.UsesAllLetters BalancedRepetitionThresholdChallenge.v9 ∧ BalancedRepetitionThresholdChallenge.critExp BalancedRepetitionThresholdChallenge.v9 = (↑(8 / 7) : EReal) ∧ (↑(8 / 7) : EReal) ∈ BalancedRepetitionThresholdChallenge.minPeriodExponentSet BalancedRepetitionThresholdChallenge.v9) ∧ BalancedRepetitionThresholdChallenge.RTB 10 = (↑(9 / 8) : EReal) ∧ BalancedRepetitionThresholdChallenge.RTB_strict 10 = (↑(9 / 8) : EReal) ∧ BalancedRepetitionThresholdChallenge.RTB 10 < (↑(8 / 7) : EReal) ∧ BalancedRepetitionThresholdChallenge.IsBalanced BalancedRepetitionThresholdChallenge.v10 ∧ BalancedRepetitionThresholdChallenge.UsesAllLetters BalancedRepetitionThresholdChallenge.v10 ∧ BalancedRepetitionThresholdChallenge.critExp BalancedRepetitionThresholdChallenge.v10 = (↑(9 / 8) : EReal) ∧ (↑(9 / 8) : EReal) ∈ BalancedRepetitionThresholdChallenge.minPeriodExponentSet BalancedRepetitionThresholdChallenge.v10"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.rtb_7_eq",
+      "statement": "BalancedRepetitionThresholdChallenge.RTB 7 = ↑(6 / 5)",
+      "statement_sha256": "97244492b9312f5b5a2b50fe9a23e61da0bdfe9655760292213c91d4154002e5",
+      "statement_typed": "BalancedRepetitionThresholdChallenge.RTB 7 = (↑(6 / 5) : EReal)"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.rtb_7_lt_printed",
+      "statement": "BalancedRepetitionThresholdChallenge.RTB 7 < ↑(5 / 4)",
+      "statement_sha256": "9b9b9cba5a82f5e629ae3dd880960c3e316fc4b1d1a6490a0da9c3713aa38bd2",
+      "statement_typed": "BalancedRepetitionThresholdChallenge.RTB 7 < (↑(5 / 4) : EReal)"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.rtb_9_eq",
+      "statement": "BalancedRepetitionThresholdChallenge.RTB 9 = ↑(8 / 7)",
+      "statement_sha256": "b310c21667bb8a903b4c5d464a957719e104f1be077da241b22e21bb17336162",
+      "statement_typed": "BalancedRepetitionThresholdChallenge.RTB 9 = (↑(8 / 7) : EReal)"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.rtb_9_lt_printed",
+      "statement": "BalancedRepetitionThresholdChallenge.RTB 9 < ↑(7 / 6)",
+      "statement_sha256": "d6c0b44955e3fc85aab4eb4d275fb2fb0f6efef7dd7e7d865e82eccdcf0d7f23",
+      "statement_typed": "BalancedRepetitionThresholdChallenge.RTB 9 < (↑(7 / 6) : EReal)"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.rtb_strict_10_eq",
+      "statement": "BalancedRepetitionThresholdChallenge.RTB_strict 10 = ↑(9 / 8)",
+      "statement_sha256": "fbd600dddcf49bb2259da7a190679e676c782b4d22a6c7fe930647699ca929be",
+      "statement_typed": "BalancedRepetitionThresholdChallenge.RTB_strict 10 = (↑(9 / 8) : EReal)"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.rtb_strict_7_eq",
+      "statement": "BalancedRepetitionThresholdChallenge.RTB_strict 7 = ↑(6 / 5)",
+      "statement_sha256": "455aac24e272e3c7f2a83b6c00c9140d21653944facece62a67a21be6c087574",
+      "statement_typed": "BalancedRepetitionThresholdChallenge.RTB_strict 7 = (↑(6 / 5) : EReal)"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.rtb_strict_9_eq",
+      "statement": "BalancedRepetitionThresholdChallenge.RTB_strict 9 = ↑(8 / 7)",
+      "statement_sha256": "2eccfb6d2494a9eeb34117d4bc22784b3c8712eed23def48e15886d8f4171539",
+      "statement_typed": "BalancedRepetitionThresholdChallenge.RTB_strict 9 = (↑(8 / 7) : EReal)"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.sSup_minPeriodExponentSet_eq_critExp",
+      "statement": "∀ {d : ℕ} (w : ℕ → Fin d), sSup (BalancedRepetitionThresholdChallenge.minPeriodExponentSet w) = BalancedRepetitionThresholdChallenge.critExp w",
+      "statement_sha256": "5557110a53bce8826d1196c6f61e11ee5ccba376141f28333f712a04699f4885"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.v10_attains",
+      "statement": "BalancedRepetitionThresholdChallenge.HasPeriod BalancedRepetitionThresholdChallenge.v10 4 9 8",
+      "statement_sha256": "05fc4aa3cc33957489224ff790002d0f7eefaee38909b8689be941353da137d0"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.v10_critExp_eq",
+      "statement": "BalancedRepetitionThresholdChallenge.critExp BalancedRepetitionThresholdChallenge.v10 = ↑(9 / 8) ∧ ↑(9 / 8) ∈ BalancedRepetitionThresholdChallenge.minPeriodExponentSet BalancedRepetitionThresholdChallenge.v10",
+      "statement_sha256": "9ecdcec069ba82435b2ee2527d88777f243bfd59d5952c9c71b55551de0bc0ef",
+      "statement_typed": "BalancedRepetitionThresholdChallenge.critExp BalancedRepetitionThresholdChallenge.v10 = (↑(9 / 8) : EReal) ∧ (↑(9 / 8) : EReal) ∈ BalancedRepetitionThresholdChallenge.minPeriodExponentSet BalancedRepetitionThresholdChallenge.v10"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.v10_isBalanced",
+      "statement": "BalancedRepetitionThresholdChallenge.IsBalanced BalancedRepetitionThresholdChallenge.v10",
+      "statement_sha256": "5e2ae28355ff170e2e060112381632ad9165b1142bc675e2ee7460b2ae3ecf5b"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.v10_usesAllLetters",
+      "statement": "BalancedRepetitionThresholdChallenge.UsesAllLetters BalancedRepetitionThresholdChallenge.v10",
+      "statement_sha256": "208076c677e861aeaa976810f8724770d41eed87b4c017d01321db4cae1e803b"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.v7_attains",
+      "statement": "BalancedRepetitionThresholdChallenge.HasPeriod BalancedRepetitionThresholdChallenge.v7 0 6 5",
+      "statement_sha256": "2f79aaf305a37e6f8b47bec0869927555727a3056a20933a254e41a5fac0e62f"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.v7_critExp_eq",
+      "statement": "BalancedRepetitionThresholdChallenge.critExp BalancedRepetitionThresholdChallenge.v7 = ↑(6 / 5) ∧ ↑(6 / 5) ∈ BalancedRepetitionThresholdChallenge.minPeriodExponentSet BalancedRepetitionThresholdChallenge.v7",
+      "statement_sha256": "8117f0dc99fb2eab3ec4c95f5d6fb1caad77ad173feaaa040b49bae417270259",
+      "statement_typed": "BalancedRepetitionThresholdChallenge.critExp BalancedRepetitionThresholdChallenge.v7 = (↑(6 / 5) : EReal) ∧ (↑(6 / 5) : EReal) ∈ BalancedRepetitionThresholdChallenge.minPeriodExponentSet BalancedRepetitionThresholdChallenge.v7"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.v7_isBalanced",
+      "statement": "BalancedRepetitionThresholdChallenge.IsBalanced BalancedRepetitionThresholdChallenge.v7",
+      "statement_sha256": "da3026fe5ff7ec6f22626cff6b18cf9172e1d9159ba857e1954579977b116283"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.v7_usesAllLetters",
+      "statement": "BalancedRepetitionThresholdChallenge.UsesAllLetters BalancedRepetitionThresholdChallenge.v7",
+      "statement_sha256": "8f94c26a01bd2461061b774f8b148b18902b2732699bc80337e3b143476d298c"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.v9_attains",
+      "statement": "BalancedRepetitionThresholdChallenge.HasPeriod BalancedRepetitionThresholdChallenge.v9 0 8 7",
+      "statement_sha256": "086f721522e667cc3d4ed2a7dbda836a58b558b7ac11ab6f18b336a2277ec709"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.v9_critExp_eq",
+      "statement": "BalancedRepetitionThresholdChallenge.critExp BalancedRepetitionThresholdChallenge.v9 = ↑(8 / 7) ∧ ↑(8 / 7) ∈ BalancedRepetitionThresholdChallenge.minPeriodExponentSet BalancedRepetitionThresholdChallenge.v9",
+      "statement_sha256": "733b59ae366fd20b83b82794d787f645d8a2772338e66e5f0ab990ed562861c5",
+      "statement_typed": "BalancedRepetitionThresholdChallenge.critExp BalancedRepetitionThresholdChallenge.v9 = (↑(8 / 7) : EReal) ∧ (↑(8 / 7) : EReal) ∈ BalancedRepetitionThresholdChallenge.minPeriodExponentSet BalancedRepetitionThresholdChallenge.v9"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.v9_isBalanced",
+      "statement": "BalancedRepetitionThresholdChallenge.IsBalanced BalancedRepetitionThresholdChallenge.v9",
+      "statement_sha256": "a9ac678e6e3823ca796d91bfc0ecfdb936b2af2496386ce89ef6803b8c9f3d0a"
+    },
+    {
+      "name": "BalancedRepetitionThresholdChallenge.v9_usesAllLetters",
+      "statement": "BalancedRepetitionThresholdChallenge.UsesAllLetters BalancedRepetitionThresholdChallenge.v9",
+      "statement_sha256": "844cc3d3b6a4299b224b05e088e668e3251a9928aeaa4d2e90fc8f757dc736e9"
+    }
+  ]
+}
