@@ -1,0 +1,5 @@
+discovery_architecture.png: 266802 bytes, sha256 35fa264bfad452f46cddb1b9fae3e780bca976f70738522cfbc63ca34492fac8
+size 7.00 in x 2.95 in at 300 DPI; smallest label 8.5 pt
+table: d=7 listed 5/4 proved 6/5; d=9 listed 7/6 proved 8/7; d=10 listed 8/7 proved 9/8
+steps: 1. d = 9 and d = 10: known patterns tried at other parameters. / 2. d = 7 came later: the search tree did not end between 6/5 and 5/4. / 3. Of 2244 slopes scanned, two fell below 5/4; one was proved at 6/5. / 4. Finite scans guided the search; the proof covers every period.
+proof rows: Lower bound, every word: finite tree, evaluated by the kernel [Lean 4] / The explicit word is balanced: colouring words have constant gaps [Lean 4] / Upper bound, every period: short periods: all factors; long: three gaps [Lean 4] / Aperiodicity & recurrence: irrational rotation, bounded gaps [Lean 4] / d = 5, 6, 8 and d ≥ 11: outside the scope of this paper [Not addressed]

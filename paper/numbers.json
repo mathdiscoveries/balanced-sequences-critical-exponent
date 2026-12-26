@@ -1,0 +1,622 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "box_equals_v7_prefix",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_initial_factor",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_max_exp_is_threshold",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gaps_exist_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "letters_split_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "enclosure_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "attain_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gaps_exist_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "letters_split_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "enclosure_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "attain_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "gaps_exist_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "letters_split_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "enclosure_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "attain_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "v9_matches_t3_pattern",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "balance_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "scan_bound_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "balance_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "scan_bound_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "balance_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "scan_bound_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "control_single_tie",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "control_is_listed_value",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_profile_7",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_profile_9",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "tree_profile_10",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "calibration_words",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "alpha10",
+      "note": "input_param: slope alpha_10 of Definition 12",
+      "raw": "(7+\\sqrt{5})/22"
+    },
+    {
+      "key": "alpha7",
+      "note": "input_param: slope alpha_7 of Definition 12",
+      "raw": "(11-\\sqrt{10})/37"
+    },
+    {
+      "key": "alpha9",
+      "note": "input_param: slope alpha_9 of Definition 12",
+      "raw": "(41-2\\sqrt{2})/239"
+    },
+    {
+      "key": "balance_letters",
+      "note": "input_param: letters in the balance check",
+      "raw": "3000"
+    },
+    {
+      "key": "balance_window",
+      "note": "input_param: longest window in the balance check",
+      "raw": "150"
+    },
+    {
+      "key": "scan_periods",
+      "note": "input_param: periods scanned",
+      "raw": "600"
+    },
+    {
+      "key": "scan_starts",
+      "note": "input_param: starts scanned",
+      "raw": "20000"
+    },
+    {
+      "key": "x7alpha",
+      "note": "input_param: slope of x_7 printed by Rampersad et al.",
+      "raw": "(44+\\sqrt{10})/107"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "alpha10": {
+      "auxiliary": false,
+      "key": "alpha10",
+      "note": "input_param: slope alpha_10 of Definition 12",
+      "ratio": null,
+      "raw": "(7+\\sqrt{5})/22",
+      "tex": "(7+\\sqrt{5})/22",
+      "word": null
+    },
+    "alpha7": {
+      "auxiliary": false,
+      "key": "alpha7",
+      "note": "input_param: slope alpha_7 of Definition 12",
+      "ratio": null,
+      "raw": "(11-\\sqrt{10})/37",
+      "tex": "(11-\\sqrt{10})/37",
+      "word": null
+    },
+    "alpha9": {
+      "auxiliary": false,
+      "key": "alpha9",
+      "note": "input_param: slope alpha_9 of Definition 12",
+      "ratio": null,
+      "raw": "(41-2\\sqrt{2})/239",
+      "tex": "(41-2\\sqrt{2})/239",
+      "word": null
+    },
+    "attain10": {
+      "auxiliary": false,
+      "key": "attain10",
+      "note": "Attaining factor of v_10",
+      "ratio": null,
+      "raw": "782935467",
+      "tex": "7\\,8\\,2\\,9\\,3\\,5\\,4\\,6\\,7",
+      "word": null
+    },
+    "attain7": {
+      "auxiliary": false,
+      "key": "attain7",
+      "note": "Attaining factor of v_7",
+      "ratio": null,
+      "raw": "012530",
+      "tex": "0\\,1\\,2\\,5\\,3\\,0",
+      "word": null
+    },
+    "attain9": {
+      "auxiliary": false,
+      "key": "attain9",
+      "note": "Attaining factor of v_9",
+      "ratio": null,
+      "raw": "25364072",
+      "tex": "2\\,5\\,3\\,6\\,4\\,0\\,7\\,2",
+      "word": null
+    },
+    "balance_letters": {
+      "auxiliary": false,
+      "key": "balance_letters",
+      "note": "input_param: letters in the balance check",
+      "ratio": null,
+      "raw": "3000",
+      "tex": "3000",
+      "word": "three thousand"
+    },
+    "balance_window": {
+      "auxiliary": false,
+      "key": "balance_window",
+      "note": "input_param: longest window in the balance check",
+      "ratio": null,
+      "raw": "150",
+      "tex": "150",
+      "word": "one hundred fifty"
+    },
+    "box_max_exp": {
+      "auxiliary": false,
+      "key": "box_max_exp",
+      "note": "Largest exponent of any factor inside the box prefix of v_7",
+      "ratio": null,
+      "raw": "6/5",
+      "tex": "6/5",
+      "word": null
+    },
+    "cal5_count": {
+      "auxiliary": false,
+      "key": "cal5_count",
+      "note": "Number of longest words for d = 5 at bound 3/2",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "cal5_longest": {
+      "auxiliary": false,
+      "key": "cal5_longest",
+      "note": "Longest words for d = 5 at bound 3/2",
+      "ratio": null,
+      "raw": "44",
+      "tex": "44",
+      "word": "forty-four"
+    },
+    "cf10": {
+      "auxiliary": false,
+      "key": "cf10",
+      "note": "Exact continued fraction of alpha_10",
+      "ratio": null,
+      "raw": "[0;2,2,\\overline{1}]",
+      "tex": "[0;2,2,\\overline{1}]",
+      "word": null
+    },
+    "cf7": {
+      "auxiliary": false,
+      "key": "cf7",
+      "note": "Exact continued fraction of alpha_7",
+      "ratio": null,
+      "raw": "[0;4,\\overline{1,2,1}]",
+      "tex": "[0;4,\\overline{1,2,1}]",
+      "word": null
+    },
+    "cf9": {
+      "auxiliary": false,
+      "key": "cf9",
+      "note": "Exact continued fraction of alpha_9",
+      "ratio": null,
+      "raw": "[0;6,3,\\overline{1,4}]",
+      "tex": "[0;6,3,\\overline{1,4}]",
+      "word": null
+    },
+    "cf9ratio": {
+      "auxiliary": false,
+      "key": "cf9ratio",
+      "note": "Continued fraction of alpha_9 / (1 - alpha_9)",
+      "ratio": null,
+      "raw": "[0;5,3,\\overline{1,4}]",
+      "tex": "[0;5,3,\\overline{1,4}]",
+      "word": null
+    },
+    "ctrl_exp": {
+      "auxiliary": false,
+      "key": "ctrl_exp",
+      "note": "Exponent of the x_7-slope control word in the scan",
+      "ratio": null,
+      "raw": "5/4",
+      "tex": "5/4",
+      "word": null
+    },
+    "ctrl_period": {
+      "auxiliary": false,
+      "key": "ctrl_period",
+      "note": "Only period attaining it",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "ctrl_ratio": {
+      "auxiliary": false,
+      "key": "ctrl_ratio",
+      "note": "Largest r / p for the x_7 slope",
+      "ratio": null,
+      "raw": "1/4",
+      "tex": "1/4",
+      "word": null
+    },
+    "gaps10": {
+      "auxiliary": false,
+      "key": "gaps10",
+      "note": "Constant gaps of the letters of y_10 and yprime_10",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": null
+    },
+    "gaps7": {
+      "auxiliary": false,
+      "key": "gaps7",
+      "note": "Constant gaps of the letters of y_7 and yprime_7",
+      "ratio": null,
+      "raw": "2, 4, 6",
+      "tex": "2, 4, 6",
+      "word": null
+    },
+    "gaps9": {
+      "auxiliary": false,
+      "key": "gaps9",
+      "note": "Constant gaps of the letters of y_9 and yprime_9",
+      "ratio": null,
+      "raw": "2, 6, 8",
+      "tex": "2, 6, 8",
+      "word": null
+    },
+    "prefix10": {
+      "auxiliary": false,
+      "key": "prefix10",
+      "note": "Initial letters of v_10",
+      "ratio": null,
+      "raw": "5061782935467081",
+      "tex": "5\\,0\\,6\\,1\\,7\\,8\\,2\\,9\\,3\\,5\\,4\\,6\\,7\\,0\\,8\\,1\\,\\cdots",
+      "word": null
+    },
+    "prefix7": {
+      "auxiliary": false,
+      "key": "prefix7",
+      "note": "Initial letters of v_7",
+      "ratio": null,
+      "raw": "0125304261032540",
+      "tex": "0\\,1\\,2\\,5\\,3\\,0\\,4\\,2\\,6\\,1\\,0\\,3\\,2\\,5\\,4\\,0\\,\\cdots",
+      "word": null
+    },
+    "prefix9": {
+      "auxiliary": false,
+      "key": "prefix9",
+      "note": "Initial letters of v_9",
+      "ratio": null,
+      "raw": "2536407283514627",
+      "tex": "2\\,5\\,3\\,6\\,4\\,0\\,7\\,2\\,8\\,3\\,5\\,1\\,4\\,6\\,2\\,7\\,\\cdots",
+      "word": null
+    },
+    "scan_periods": {
+      "auxiliary": false,
+      "key": "scan_periods",
+      "note": "input_param: periods scanned",
+      "ratio": null,
+      "raw": "600",
+      "tex": "600",
+      "word": "six hundred"
+    },
+    "scan_starts": {
+      "auxiliary": false,
+      "key": "scan_starts",
+      "note": "input_param: starts scanned",
+      "ratio": null,
+      "raw": "20000",
+      "tex": "20{,}000",
+      "word": "twenty thousand"
+    },
+    "ties10": {
+      "auxiliary": false,
+      "key": "ties10",
+      "note": "Pairs (p, r) with r / p = 1 / (d - 2) for v_10",
+      "ratio": null,
+      "raw": "(8,1)",
+      "tex": "(8,1)",
+      "word": null
+    },
+    "ties7": {
+      "auxiliary": false,
+      "key": "ties7",
+      "note": "Pairs (p, r) with r / p = 1 / (d - 2) for v_7",
+      "ratio": null,
+      "raw": "(5,1),\\,(10,2),\\,(15,3)",
+      "tex": "(5,1),\\,(10,2),\\,(15,3)",
+      "word": null
+    },
+    "ties9": {
+      "auxiliary": false,
+      "key": "ties9",
+      "note": "Pairs (p, r) with r / p = 1 / (d - 2) for v_9",
+      "ratio": null,
+      "raw": "(7,1)",
+      "tex": "(7,1)",
+      "word": null
+    },
+    "tree10_empty": {
+      "auxiliary": false,
+      "key": "tree10_empty",
+      "note": "Earliest empty length of T_10",
+      "ratio": null,
+      "raw": "76",
+      "tex": "76",
+      "word": "seventy-six"
+    },
+    "tree10_leaves": {
+      "auxiliary": false,
+      "key": "tree10_leaves",
+      "note": "Leaves of T_10",
+      "ratio": null,
+      "raw": "426",
+      "tex": "426",
+      "word": "four hundred twenty-six"
+    },
+    "tree10_longest": {
+      "auxiliary": false,
+      "key": "tree10_longest",
+      "note": "Longest word length in T_10",
+      "ratio": null,
+      "raw": "75",
+      "tex": "75",
+      "word": "seventy-five"
+    },
+    "tree10_nlongest": {
+      "auxiliary": false,
+      "key": "tree10_nlongest",
+      "note": "Number of longest words in T_10",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "tree10_nodes": {
+      "auxiliary": false,
+      "key": "tree10_nodes",
+      "note": "Nodes of the Lean certificate for T_10",
+      "ratio": null,
+      "raw": "4868",
+      "tex": "4868",
+      "word": "four thousand eight hundred sixty-eight"
+    },
+    "tree10_words": {
+      "auxiliary": false,
+      "key": "tree10_words",
+      "note": "Non-empty words of T_10",
+      "ratio": null,
+      "raw": "2437",
+      "tex": "2437",
+      "word": "two thousand four hundred thirty-seven"
+    },
+    "tree7_empty": {
+      "auxiliary": false,
+      "key": "tree7_empty",
+      "note": "Earliest empty length of T_7",
+      "ratio": null,
+      "raw": "39",
+      "tex": "39",
+      "word": "thirty-nine"
+    },
+    "tree7_leaves": {
+      "auxiliary": false,
+      "key": "tree7_leaves",
+      "note": "Leaves of T_7",
+      "ratio": null,
+      "raw": "69",
+      "tex": "69",
+      "word": "sixty-nine"
+    },
+    "tree7_longest": {
+      "auxiliary": false,
+      "key": "tree7_longest",
+      "note": "Longest word length in T_7",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "tree7_nlongest": {
+      "auxiliary": false,
+      "key": "tree7_nlongest",
+      "note": "Number of longest words in T_7",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "tree7_nodes": {
+      "auxiliary": false,
+      "key": "tree7_nodes",
+      "note": "Nodes of the Lean certificate for T_7",
+      "ratio": null,
+      "raw": "905",
+      "tex": "905",
+      "word": "nine hundred five"
+    },
+    "tree7_words": {
+      "auxiliary": false,
+      "key": "tree7_words",
+      "note": "Non-empty words of T_7",
+      "ratio": null,
+      "raw": "454",
+      "tex": "454",
+      "word": "four hundred fifty-four"
+    },
+    "tree9_empty": {
+      "auxiliary": false,
+      "key": "tree9_empty",
+      "note": "Earliest empty length of T_9",
+      "ratio": null,
+      "raw": "58",
+      "tex": "58",
+      "word": "fifty-eight"
+    },
+    "tree9_leaves": {
+      "auxiliary": false,
+      "key": "tree9_leaves",
+      "note": "Leaves of T_9",
+      "ratio": null,
+      "raw": "235",
+      "tex": "235",
+      "word": "two hundred thirty-five"
+    },
+    "tree9_longest": {
+      "auxiliary": false,
+      "key": "tree9_longest",
+      "note": "Longest word length in T_9",
+      "ratio": null,
+      "raw": "57",
+      "tex": "57",
+      "word": "fifty-seven"
+    },
+    "tree9_nlongest": {
+      "auxiliary": false,
+      "key": "tree9_nlongest",
+      "note": "Number of longest words in T_9",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "tree9_nodes": {
+      "auxiliary": false,
+      "key": "tree9_nodes",
+      "note": "Nodes of the Lean certificate for T_9",
+      "ratio": null,
+      "raw": "2941",
+      "tex": "2941",
+      "word": "two thousand nine hundred forty-one"
+    },
+    "tree9_words": {
+      "auxiliary": false,
+      "key": "tree9_words",
+      "note": "Non-empty words of T_9",
+      "ratio": null,
+      "raw": "1473",
+      "tex": "1473",
+      "word": "one thousand four hundred seventy-three"
+    },
+    "x7alpha": {
+      "auxiliary": false,
+      "key": "x7alpha",
+      "note": "input_param: slope of x_7 printed by Rampersad et al.",
+      "ratio": null,
+      "raw": "(44+\\sqrt{10})/107",
+      "tex": "(44+\\sqrt{10})/107",
+      "word": null
+    }
+  }
+}

@@ -1,0 +1,4 @@
+hero_graphic.png: 98091 bytes, sha256 802b303f90198ee01c15128da5d3709df557cef16c795382966d8e3a9efcfe51
+size 6.30 in x 1.52 in at 300 DPI; smallest label 8.5 pt
+rows: d=7 listed 5/4 proved 6/5; d=9 listed 7/6 proved 8/7; d=10 listed 8/7 proved 9/8
+notes: Lower bound: balanced prefixes avoiding the bound; Upper bound: one explicit word, every period; Formal proof: 19 of 19 claims proved in Lean 4
