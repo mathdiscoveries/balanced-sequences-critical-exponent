@@ -179,7 +179,7 @@
     },
     {
       "key": "x7alpha",
-      "note": "input_param: slope of x_7 printed by Rampersad et al.",
+      "note": "input_param: frequency of source zeros, the complement of the x_7 slope (63 - sqrt 10)/107 printed by Rampersad et al.",
       "raw": "(44+\\sqrt{10})/107"
     }
   ],
@@ -270,7 +270,7 @@
     "cal5_count": {
       "auxiliary": false,
       "key": "cal5_count",
-      "note": "Number of longest words for d = 5 at bound 3/2",
+      "note": "Number of longest words for d = 5 at bound 3/2, letters named in order of first appearance",
       "ratio": null,
       "raw": "5",
       "tex": "5",
@@ -612,7 +612,7 @@
     "x7alpha": {
       "auxiliary": false,
       "key": "x7alpha",
-      "note": "input_param: slope of x_7 printed by Rampersad et al.",
+      "note": "input_param: frequency of source zeros, the complement of the x_7 slope (63 - sqrt 10)/107 printed by Rampersad et al.",
       "ratio": null,
       "raw": "(44+\\sqrt{10})/107",
       "tex": "(44+\\sqrt{10})/107",

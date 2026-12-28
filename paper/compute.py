@@ -22,7 +22,9 @@ WITNESS_SPECS = {
     9: ((41, -2, 2, 239), '01', '253647283546273845263748'),
     10: ((7, 1, 5, 22), '01234', '56789'),
 }
-# Slope printed for x_7 in Table 1 of Rampersad, Shallit and Vandomme.
+# Complement 1 - (63 - sqrt 10)/107 of the slope that Table 1 of
+# Rampersad, Shallit and Vandomme prints for x_7: the frequency of the
+# zeros of the source Sturmian word.
 CONTROL_X7_ALPHA = (44, 1, 10, 107)
 # Rational enclosures lo / prec < alpha_d < hi / prec proved in Lean
 # (alpha7_bounds, alpha9_bounds, alpha10_bounds).
@@ -438,7 +440,9 @@ def main():
     e.check('control_single_tie', len(ties) == 1)
     e.emit('x7alpha', surd_tex(CONTROL_X7_ALPHA),
            tex=surd_tex(CONTROL_X7_ALPHA),
-           note='input_param: slope of x_7 printed by Rampersad et al.')
+           note='input_param: frequency of source zeros, the complement of '
+                'the x_7 slope (63 - sqrt 10)/107 printed by '
+                'Rampersad et al.')
     e.emit('ctrl_ratio', worst, note='Largest r / p for the x_7 slope')
     e.emit('ctrl_period', ties[0][0], note='Only period attaining it')
     e.emit('ctrl_exp', 1 + worst,
@@ -468,7 +472,8 @@ def main():
     e.emit('cal5_longest', cal['longest'],
            note='Longest words for d = 5 at bound 3/2')
     e.emit('cal5_count', cal['n_longest'],
-           note='Number of longest words for d = 5 at bound 3/2')
+           note='Number of longest words for d = 5 at bound 3/2, letters '
+                'named in order of first appearance')
     e.save()
 
 
