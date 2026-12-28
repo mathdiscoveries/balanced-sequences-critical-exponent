@@ -167,6 +167,15 @@ sources:
       recurrent aperiodic balanced sequences as constant-gap colourings of
       Sturmian words. No proof in this package uses that characterization; only
       the direct 1-balance direction is proved.
+  - title: "Repetition Avoidance under Uniform Frequency Constraints: Limits of Sparse Perturbations"
+    authors:
+      - "Alessio Drivet"
+    id: "doi:10.37394/232028.2026.6.8"
+    type: paper
+    location: "https://doi.org/10.37394/232028.2026.6.8"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
