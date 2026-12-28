@@ -1,10 +1,11 @@
-"""Hermetic exact replay of every computed number in the third draft.
+"""Exact replay of the numbers that the paper prints through value macros.
 
 Balanced-sequence repetition thresholds RTB(7) = 6/5, RTB(9) = 8/7 and
 RTB(10) = 9/8. Integer and Fraction arithmetic only: no float enters any
-word, floor, comparison or count. Every number that the manuscript prints
-through a value macro is emitted here, and the Section 1 box runs verbatim,
-line for line, inside `instant_box`.
+word, floor, comparison or count. The slopes, the colouring words and the scan
+parameters are inputs. The residue periods, cut partitions and level
+inequalities of the upper bound are checked in Lean, not here. The Section 1
+box runs verbatim, line for line, inside `instant_box`.
 """
 
 # Standard Library
